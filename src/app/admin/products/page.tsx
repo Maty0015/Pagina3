@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { products as initialProducts, Product } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import {
@@ -21,14 +21,25 @@ import { Trash2, Edit } from 'lucide-react';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+
 
 export default function AdminProductsPage() {
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const { toast } = useToast();
+  const router = useRouter();
+
+  useEffect(() => {
+    const freshProducts = require('@/lib/data').products;
+    setProducts(freshProducts);
+  }, []);
 
   const handleDeleteProduct = (id: string) => {
-    setProducts(products.filter((p) => p.id !== id));
+    const updatedProducts = products.filter((p) => p.id !== id);
+    require('@/lib/data').products = updatedProducts;
+    setProducts(updatedProducts);
     toast({ title: 'Producto eliminado' });
+    router.refresh();
   };
 
   return (

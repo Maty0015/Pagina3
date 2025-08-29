@@ -1,0 +1,74 @@
+[
+  {
+    "id": "card-amarillo",
+    "name": "Signo Amarillo",
+    "type": "single",
+    "price": 25000,
+    "stock": 1,
+    "format": "imperio",
+    "image": "/signo-amarillo.jpg",
+    "rarity": "Ultra Real",
+    "edition": "Bestiario",
+    "aiHint": "yellow sign"
+  },
+  {
+    "id": "card-02",
+    "name": "Guillatún",
+    "type": "single",
+    "price": 8000,
+    "stock": 1,
+    "format": "primer-bloque",
+    "image": "https://picsum.photos/400/560",
+    "rarity": "Real",
+    "edition": "El Reto",
+    "aiHint": "fantasy ritual"
+  },
+  {
+    "id": "card-03",
+    "name": "Horus",
+    "type": "single",
+    "price": 12000,
+    "stock": 5,
+    "format": "imperio",
+    "image": "https://picsum.photos/400/560",
+    "rarity": "Ultra Real",
+    "edition": "Águila Imperial",
+    "aiHint": "egyptian god"
+  },
+  {
+    "id": "card-04",
+    "name": "Fe sin Límite",
+    "type": "single",
+    "price": 5000,
+    "stock": 10,
+    "format": "imperio",
+    "image": "https://picsum.photos/400/560",
+    "rarity": "Real",
+    "edition": "Águila Imperial",
+    "aiHint": "holy light"
+  },
+  {
+    "id": "card-05",
+    "name": "Kayser",
+    "type": "single",
+    "price": 20000,
+    "stock": 2,
+    "format": "primer-bloque",
+    "image": "https://picsum.photos/400/560",
+    "rarity": "Promocional",
+    "edition": "El Reto",
+    "aiHint": "fantasy emperor"
+  },
+  {
+    "id": "card-06",
+    "name": "Caballero Errante",
+    "type": "single",
+    "price": 2000,
+    "stock": 15,
+    "format": "furia",
+    "image": "https://picsum.photos/400/560",
+    "rarity": "Vasallo",
+    "edition": "Furia",
+    "aiHint": "fantasy knight"
+  }
+]

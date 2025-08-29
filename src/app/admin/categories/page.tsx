@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { categories as initialCategories, Category } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -23,6 +23,8 @@ import { Trash2, Edit, PlusCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { Label } from '@/components/ui/label';
+import { useRouter } from 'next/navigation';
+
 
 export default function AdminCategoriesPage() {
   const [categories, setCategories] = useState<Category[]>(initialCategories);
@@ -31,6 +33,13 @@ export default function AdminCategoriesPage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageDataUrl, setImageDataUrl] = useState<string>('');
   const { toast } = useToast();
+  const router = useRouter();
+
+  useEffect(() => {
+    const freshCategories = require('@/lib/data').categories;
+    setCategories(freshCategories);
+  }, []);
+
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -54,12 +63,16 @@ export default function AdminCategoriesPage() {
         image: imageDataUrl || `https://picsum.photos/500/300?random=${Date.now()}`,
         aiHint: 'new category',
       };
-      setCategories([...categories, newCategory]);
+      const updatedCategories = [...categories, newCategory];
+      require('@/lib/data').categories = updatedCategories;
+      setCategories(updatedCategories);
       setNewCategoryName('');
       setNewCategorySlug('');
       setImageDataUrl('');
       setImagePreview(null);
       toast({ title: 'Categoría agregada', description: newCategory.name });
+      router.refresh();
+
     } else {
       toast({
         title: 'Error',
@@ -70,8 +83,11 @@ export default function AdminCategoriesPage() {
   };
 
   const handleDeleteCategory = (id: string) => {
-    setCategories(categories.filter((cat) => cat.id !== id));
+    const updatedCategories = categories.filter((cat) => cat.id !== id);
+    require('@/lib/data').categories = updatedCategories;
+    setCategories(updatedCategories);
     toast({ title: 'Categoría eliminada' });
+    router.refresh();
   };
 
   return (

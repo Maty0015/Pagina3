@@ -1,0 +1,41 @@
+[
+  {
+    "id": "prod-01",
+    "name": "Caja de Mitos y Leyendas: Águila Imperial",
+    "type": "product",
+    "price": 45000,
+    "stock": 5,
+    "format": "imperio",
+    "image": "https://picsum.photos/600/400",
+    "description": "Caja sellada con 24 sobres de la edición Águila Imperial.",
+    "edition": "Águila Imperial",
+    "gallery": [],
+    "aiHint": "fantasy box"
+  },
+  {
+    "id": "prod-02",
+    "name": "Toolkit 2024",
+    "type": "product",
+    "price": 25000,
+    "stock": 10,
+    "format": "primer-bloque",
+    "image": "https://picsum.photos/600/400",
+    "description": "Kit de inicio con todo lo necesario para empezar a jugar.",
+    "edition": "Toolkit 2024",
+    "gallery": [],
+    "aiHint": "card toolkit"
+  },
+  {
+    "id": "prod-03",
+    "name": "Display Box - Leyendas Primer Bloque",
+    "type": "product",
+    "price": 40000,
+    "stock": 3,
+    "format": "primer-bloque",
+    "image": "https://picsum.photos/600/400",
+    "description": "Caja con 24 sobres de la re-edición de Primer Bloque.",
+    "edition": "Leyendas Primer Bloque",
+    "gallery": [],
+    "aiHint": "legendary book"
+  }
+]

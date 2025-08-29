@@ -1,0 +1,30 @@
+[
+  {
+    "id": "cat-01",
+    "name": "Formato Imperio",
+    "slug": "imperio",
+    "image": "https://picsum.photos/500/300",
+    "aiHint": "roman empire"
+  },
+  {
+    "id": "cat-02",
+    "name": "Primer Bloque",
+    "slug": "primer-bloque",
+    "image": "https://picsum.photos/500/300",
+    "aiHint": "ancient scroll"
+  },
+  {
+    "id": "cat-03",
+    "name": "Bloque Furia",
+    "slug": "furia",
+    "image": "https://picsum.photos/500/300",
+    "aiHint": "epic battle"
+  },
+  {
+    "id": "cat-04",
+    "name": "Otros TCGs",
+    "slug": "otros",
+    "image": "https://picsum.photos/500/300",
+    "aiHint": "card collection"
+  }
+]
