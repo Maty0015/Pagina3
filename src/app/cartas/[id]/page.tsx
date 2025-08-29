@@ -11,6 +11,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { CheckCircle, XCircle, ShoppingCart, Edit } from 'lucide-react';
+import Link from 'next/link';
 
 export async function generateStaticParams() {
   return cards.map((card) => ({
@@ -92,6 +93,12 @@ export default function CardDetailPage({ params }: { params: { id: string } }) {
                 <Button size="lg" disabled={!isAvailable}>
                   <ShoppingCart className="mr-2 h-5 w-5" />
                   Agregar al Carro
+                </Button>
+                <Button size="lg" variant="outline" asChild>
+                  <Link href="/admin">
+                    <Edit className="mr-2 h-5 w-5" />
+                    Editar Carta
+                  </Link>
                 </Button>
               </div>
             </CardContent>
