@@ -14,12 +14,16 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Trash2, PlusCircle } from 'lucide-react';
+import { Trash2, PlusCircle, Upload } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 export default function AdminProfilePage() {
   const { toast } = useToast();
+  const router = useRouter();
   const [address, setAddress] = useState(storeProfile.address);
   const [hours, setHours] = useState(storeProfile.hours);
+  const [mapImage, setMapImage] = useState(storeProfile.mapImage);
+
 
   const handleHourChange = (index: number, field: 'days' | 'time', value: string) => {
     const newHours = [...hours];
@@ -38,12 +42,18 @@ export default function AdminProfilePage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // In a real app, you would send this data to your backend to save it.
+    // For this prototype, we'll update the mock data directly.
     storeProfile.address = address;
     storeProfile.hours = hours;
+    storeProfile.mapImage = mapImage;
+
     toast({
       title: 'Perfil actualizado',
       description: 'La información de la tienda ha sido guardada.',
     });
+    router.refresh(); // To reflect changes in other pages
+    router.push('/perfil');
   };
 
   return (
@@ -68,6 +78,14 @@ export default function AdminProfilePage() {
                 required
                 rows={3}
               />
+            </div>
+            
+            <div className="grid gap-2">
+              <Label htmlFor="map-image">Imagen del Mapa</Label>
+              <Button variant="outline" type="button" className="w-full justify-start text-muted-foreground">
+                    <Upload className="mr-2 h-4 w-4" />
+                    Subir Imagen del Mapa (Próximamente)
+                </Button>
             </div>
 
             <div className="grid gap-4">
@@ -95,7 +113,14 @@ export default function AdminProfilePage() {
                 </Button>
             </div>
 
-            <div className="flex justify-end">
+            <div className="flex justify-end gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => router.back()}
+              >
+                Cancelar
+              </Button>
               <Button type="submit">Guardar Cambios</Button>
             </div>
           </form>

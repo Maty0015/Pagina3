@@ -1,4 +1,5 @@
 import { Instagram, Youtube, Facebook } from 'lucide-react';
+import profileData from './profile.json';
 
 export type Product = {
   id: string;
@@ -29,40 +30,41 @@ export type SingleCard = {
 
 export type Category = {
   id: string;
-  name: string;
+  name:string;
   image: string;
   slug: string;
   aiHint: string;
 };
 
-export let storeProfile = {
-  address: `Av. Siempre Viva 742,\nConcepción, Chile.`,
-  hours: [
-    { days: 'Lunes a Viernes', time: '11:00 - 19:00 hrs.' },
-    { days: 'Sábado', time: '11:00 - 15:00 hrs.' },
-    { days: 'Domingo', time: 'Cerrado' },
-  ],
-  socialLinks: [
-    {
-      name: 'Instagram',
-      icon: Instagram,
-      url: 'https://instagram.com',
-      handle: '@nahueltcg',
-    },
-    {
-      name: 'Facebook',
-      icon: Facebook,
-      url: 'https://facebook.com',
-      handle: 'Nahuel TCG Store',
-    },
-    {
-      name: 'Youtube',
-      icon: Youtube,
-      url: 'https://youtube.com',
-      handle: 'Canal Nahuel TCG',
-    },
-  ],
+type StoreProfile = {
+  address: string;
+  hours: { days: string; time: string }[];
+  socialLinks: {
+    name: string;
+    icon: any; // Lucide icon
+    url: string;
+    handle: string;
+  }[];
+  mapImage: string;
 };
+
+const socialIcons = {
+  Instagram,
+  Facebook,
+  Youtube,
+};
+
+// We need to map the icon names from the JSON to the actual components
+const loadedProfile: StoreProfile = {
+  ...profileData,
+  socialLinks: profileData.socialLinks.map(link => ({
+    ...link,
+    icon: socialIcons[link.icon as keyof typeof socialIcons],
+  })),
+};
+
+export let storeProfile: StoreProfile = loadedProfile;
+
 
 export let newArrivals: (Product | SingleCard)[] = [
   {

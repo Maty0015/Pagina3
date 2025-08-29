@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Clock, MapPin, Instagram, Youtube, Facebook, Edit } from 'lucide-react';
 import Link from 'next/link';
 import { storeProfile } from '@/lib/data';
+import Image from 'next/image';
 
 
 export default function ProfilePage() {
@@ -29,8 +30,14 @@ export default function ProfilePage() {
             <p className="text-lg whitespace-pre-wrap">
               {storeProfile.address}
             </p>
-            <div className="mt-4 rounded-lg overflow-hidden h-64 bg-muted flex items-center justify-center">
-              <p className="text-muted-foreground">[Mapa de Google Maps aquí]</p>
+            <div className="mt-4 rounded-lg overflow-hidden h-64 bg-muted flex items-center justify-center relative">
+              <Image 
+                src={storeProfile.mapImage}
+                alt="Mapa de la tienda"
+                fill
+                className="object-cover"
+                data-ai-hint="store map"
+              />
             </div>
           </CardContent>
         </Card>
@@ -85,7 +92,7 @@ export default function ProfilePage() {
       
        <div className="max-w-5xl mx-auto mt-8 text-center">
          <Button variant="outline" asChild>
-           <Link href="/admin">
+           <Link href="/admin/profile">
              <Edit className="mr-2 h-4 w-4" />
              Editar Perfil
            </Link>
