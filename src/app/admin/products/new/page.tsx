@@ -22,6 +22,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
+import { Upload } from 'lucide-react';
 
 export default function NewProductPage() {
   const router = useRouter();
@@ -115,6 +116,7 @@ export default function NewProductPage() {
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
                   required
+                  placeholder="CLP"
                 />
               </div>
               <div className="grid gap-2">
@@ -135,6 +137,13 @@ export default function NewProductPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
               />
+            </div>
+             <div className="grid gap-2">
+                <Label htmlFor="image">Imagen del Producto</Label>
+                 <Button variant="outline" type="button" className="w-full justify-start text-muted-foreground">
+                    <Upload className="mr-2 h-4 w-4" />
+                    Subir Imagen (Próximamente)
+                </Button>
             </div>
             <div className="flex justify-end gap-2">
               <Button

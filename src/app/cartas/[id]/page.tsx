@@ -93,10 +93,6 @@ export default function CardDetailPage({ params }: { params: { id: string } }) {
                   <ShoppingCart className="mr-2 h-5 w-5" />
                   Agregar al Carro
                 </Button>
-                <Button size="lg" variant="outline" disabled>
-                  <Edit className="mr-2 h-5 w-5" />
-                  Editar (Admin)
-                </Button>
               </div>
             </CardContent>
           </Card>
