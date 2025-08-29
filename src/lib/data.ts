@@ -219,4 +219,4 @@ export let cards: SingleCard[] = [
   },
 ];
 
-export let allItems = [...products, ...cards];
+export const allItems = [...products, ...cards];
