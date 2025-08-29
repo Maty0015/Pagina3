@@ -1,28 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Clock, MapPin, Instagram, Youtube, Facebook } from 'lucide-react';
+import { Clock, MapPin, Instagram, Youtube, Facebook, Edit } from 'lucide-react';
 import Link from 'next/link';
+import { storeProfile } from '@/lib/data';
 
-const socialLinks = [
-  {
-    name: 'Instagram',
-    icon: Instagram,
-    url: 'https://instagram.com',
-    handle: '@nahueltcg',
-  },
-  {
-    name: 'Facebook',
-    icon: Facebook,
-    url: 'https://facebook.com',
-    handle: 'Nahuel TCG Store',
-  },
-  {
-    name: 'Youtube',
-    icon: Youtube,
-    url: 'https://youtube.com',
-    handle: 'Canal Nahuel TCG',
-  },
-];
 
 export default function ProfilePage() {
   return (
@@ -45,10 +26,8 @@ export default function ProfilePage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-lg">
-              Av. Siempre Viva 742,
-              <br />
-              Concepción, Chile.
+            <p className="text-lg whitespace-pre-wrap">
+              {storeProfile.address}
             </p>
             <div className="mt-4 rounded-lg overflow-hidden h-64 bg-muted flex items-center justify-center">
               <p className="text-muted-foreground">[Mapa de Google Maps aquí]</p>
@@ -64,18 +43,12 @@ export default function ProfilePage() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-lg">
-            <div className="flex justify-between">
-              <span>Lunes a Viernes:</span>
-              <span className="font-medium">11:00 - 19:00 hrs.</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Sábado:</span>
-              <span className="font-medium">11:00 - 15:00 hrs.</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Domingo:</span>
-              <span className="font-medium">Cerrado</span>
-            </div>
+            {storeProfile.hours.map(item => (
+                 <div className="flex justify-between" key={item.days}>
+                    <span>{item.days}:</span>
+                    <span className="font-medium">{item.time}</span>
+                </div>
+            ))}
           </CardContent>
         </Card>
       </div>
@@ -87,7 +60,7 @@ export default function ProfilePage() {
           </CardTitle>
         </CardHeader>
         <CardContent className="grid sm:grid-cols-3 gap-4">
-          {socialLinks.map((social) => (
+          {storeProfile.socialLinks.map((social) => (
             <Button
               key={social.name}
               variant="outline"
@@ -109,6 +82,15 @@ export default function ProfilePage() {
           ))}
         </CardContent>
       </Card>
+      
+       <div className="max-w-5xl mx-auto mt-8 text-center">
+         <Button variant="outline" asChild>
+           <Link href="/admin">
+             <Edit className="mr-2 h-4 w-4" />
+             Editar Perfil
+           </Link>
+         </Button>
+      </div>
     </div>
   );
 }

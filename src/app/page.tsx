@@ -1,8 +1,11 @@
 import { NewArrivalsSlider } from '@/components/home/new-arrivals-slider';
 import { Button } from '@/components/ui/button';
-import { newArrivals } from '@/lib/data';
+import { categories, newArrivals } from '@/lib/data';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { Card, CardHeader } from '@/components/ui/card';
+import Image from 'next/image';
+
 
 export default function Home() {
   return (
@@ -32,6 +35,45 @@ export default function Home() {
           Nuevos Arribos
         </h2>
         <NewArrivalsSlider items={newArrivals} />
+      </section>
+
+      <section className="py-16">
+        <h2 className="font-headline text-3xl font-bold text-center mb-12">
+          Categorías Destacadas
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {categories.slice(0,4).map((category) => (
+            <Link
+              href={`/categorias/${category.slug}`}
+              key={category.id}
+              className="group block"
+            >
+              <Card className="overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
+                <CardHeader className="p-0 relative">
+                  <div className="aspect-video w-full relative">
+                    <Image
+                      src={category.image}
+                      alt={category.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      data-ai-hint={category.aiHint}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                  </div>
+                  <div className="absolute bottom-0 left-0 p-4">
+                    <h3 className="font-headline text-xl font-bold text-white">
+                      {category.name}
+                    </h3>
+                  </div>
+                  <div className="absolute top-2 right-2 bg-accent text-accent-foreground rounded-full p-2 opacity-0 group-hover:opacity-100 transition-all duration-300 -translate-x-2 group-hover:translate-x-0">
+                    <ArrowRight className="h-4 w-4" />
+                  </div>
+                </CardHeader>
+              </Card>
+            </Link>
+          ))}
+        </div>
       </section>
     </div>
   );

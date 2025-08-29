@@ -7,7 +7,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { PlusCircle, List, Tag, Box } from 'lucide-react';
+import { PlusCircle, List, Tag, Box, Store } from 'lucide-react';
 import Link from 'next/link';
 
 const adminActions = [
@@ -40,6 +40,12 @@ const adminActions = [
     description: 'Crea o edita las categorías de formatos.',
     icon: Tag,
     href: '/admin/categories',
+  },
+   {
+    title: 'Gestionar Perfil',
+    description: 'Edita la información de la tienda (dirección, horario).',
+    icon: Store,
+    href: '/admin/profile',
   },
 ];
 

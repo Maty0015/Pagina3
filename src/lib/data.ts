@@ -1,3 +1,5 @@
+import { Instagram, Youtube, Facebook } from 'lucide-react';
+
 export type Product = {
   id: string;
   name: string;
@@ -31,6 +33,35 @@ export type Category = {
   image: string;
   slug: string;
   aiHint: string;
+};
+
+export let storeProfile = {
+  address: `Av. Siempre Viva 742,\nConcepción, Chile.`,
+  hours: [
+    { days: 'Lunes a Viernes', time: '11:00 - 19:00 hrs.' },
+    { days: 'Sábado', time: '11:00 - 15:00 hrs.' },
+    { days: 'Domingo', time: 'Cerrado' },
+  ],
+  socialLinks: [
+    {
+      name: 'Instagram',
+      icon: Instagram,
+      url: 'https://instagram.com',
+      handle: '@nahueltcg',
+    },
+    {
+      name: 'Facebook',
+      icon: Facebook,
+      url: 'https://facebook.com',
+      handle: 'Nahuel TCG Store',
+    },
+    {
+      name: 'Youtube',
+      icon: Youtube,
+      url: 'https://youtube.com',
+      handle: 'Canal Nahuel TCG',
+    },
+  ],
 };
 
 export let newArrivals: (Product | SingleCard)[] = [
