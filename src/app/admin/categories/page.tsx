@@ -27,7 +27,7 @@ import { useRouter } from 'next/navigation';
 
 
 export default function AdminCategoriesPage() {
-  const [categories, setCategories] = useState<Category[]>(initialCategories);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategorySlug, setNewCategorySlug] = useState('');
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -83,10 +83,11 @@ export default function AdminCategoriesPage() {
   };
 
   const handleDeleteCategory = (id: string) => {
+    const categoryToDelete = categories.find((cat) => cat.id === id);
     const updatedCategories = categories.filter((cat) => cat.id !== id);
     require('@/lib/data').categories = updatedCategories;
     setCategories(updatedCategories);
-    toast({ title: 'Categoría eliminada' });
+    toast({ title: 'Categoría eliminada', description: categoryToDelete?.name });
     router.refresh();
   };
 

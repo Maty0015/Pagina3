@@ -25,7 +25,7 @@ import { Badge } from '@/components/ui/badge';
 import { useRouter } from 'next/navigation';
 
 export default function AdminCardsPage() {
-  const [cards, setCards] = useState<SingleCard[]>(initialCards);
+  const [cards, setCards] = useState<SingleCard[]>([]);
   const { toast } = useToast();
   const router = useRouter();
 
@@ -37,6 +37,7 @@ export default function AdminCardsPage() {
   }, []);
 
   const handleDeleteCard = (id: string) => {
+    const cardToDelete = cards.find((c) => c.id === id);
     // In a real app, this would be an API call.
     // For this prototype, we'll filter the array and "lose" the data on refresh
     // unless we write it back to the source, which we can't do in this environment.
@@ -44,7 +45,7 @@ export default function AdminCardsPage() {
     // This is a mock of updating the data source.
     require('@/lib/data').cards = updatedCards; 
     setCards(updatedCards);
-    toast({ title: 'Carta eliminada' });
+    toast({ title: 'Carta eliminada', description: cardToDelete?.name });
     router.refresh();
   };
 

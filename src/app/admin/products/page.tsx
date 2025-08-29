@@ -25,7 +25,7 @@ import { useRouter } from 'next/navigation';
 
 
 export default function AdminProductsPage() {
-  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [products, setProducts] = useState<Product[]>([]);
   const { toast } = useToast();
   const router = useRouter();
 
@@ -35,10 +35,11 @@ export default function AdminProductsPage() {
   }, []);
 
   const handleDeleteProduct = (id: string) => {
+    const productToDelete = products.find((p) => p.id === id);
     const updatedProducts = products.filter((p) => p.id !== id);
     require('@/lib/data').products = updatedProducts;
     setProducts(updatedProducts);
-    toast({ title: 'Producto eliminado' });
+    toast({ title: 'Producto eliminado', description: productToDelete?.name });
     router.refresh();
   };
 
