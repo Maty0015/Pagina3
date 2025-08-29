@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Upload } from 'lucide-react';
+import Image from 'next/image';
 
 export default function NewProductPage() {
   const router = useRouter();
@@ -33,6 +34,9 @@ export default function NewProductPage() {
   const [stock, setStock] = useState('');
   const [format, setFormat] = useState('');
   const [description, setDescription] = useState('');
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageDataUrl, setImageDataUrl] = useState<string>('');
+
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,7 +47,7 @@ export default function NewProductPage() {
       format,
       price: Number(price),
       stock: Number(stock),
-      image: 'https://picsum.photos/600/400?random=' + Date.now(),
+      image: imageDataUrl || 'https://picsum.photos/600/400?random=' + Date.now(),
       description,
       edition,
       gallery: [],
@@ -57,6 +61,19 @@ export default function NewProductPage() {
       description: `El producto "${name}" ha sido agregado.`,
     });
     router.push('/admin/products');
+  };
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const dataUrl = reader.result as string;
+        setImagePreview(dataUrl);
+        setImageDataUrl(dataUrl);
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   return (
@@ -140,10 +157,12 @@ export default function NewProductPage() {
             </div>
              <div className="grid gap-2">
                 <Label htmlFor="image">Imagen del Producto</Label>
-                 <Button variant="outline" type="button" className="w-full justify-start text-muted-foreground">
-                    <Upload className="mr-2 h-4 w-4" />
-                    Subir Imagen (Próximamente)
-                </Button>
+                <Input id="image" type="file" onChange={handleImageChange} accept="image/*" />
+                {imagePreview && (
+                  <div className="mt-4 relative aspect-video w-full max-w-sm">
+                    <Image src={imagePreview} alt="Vista previa del producto" fill className="object-cover rounded-md" />
+                  </div>
+                )}
             </div>
             <div className="flex justify-end gap-2">
               <Button

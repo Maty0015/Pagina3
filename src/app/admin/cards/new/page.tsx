@@ -22,6 +22,7 @@ import {
 } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Upload } from 'lucide-react';
+import Image from 'next/image';
 
 const rarities: SingleCard['rarity'][] = ['Ultra Real', 'Real', 'Promocional', 'Vasallo'];
 
@@ -34,6 +35,8 @@ export default function NewCardPage() {
   const [stock, setStock] = useState('');
   const [format, setFormat] = useState('');
   const [rarity, setRarity] = useState<SingleCard['rarity'] | ''>('');
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageDataUrl, setImageDataUrl] = useState<string>('');
 
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -50,7 +53,7 @@ export default function NewCardPage() {
       format,
       price: Number(price),
       stock: Number(stock),
-      image: 'https://picsum.photos/400/560?random=' + Date.now(),
+      image: imageDataUrl || 'https://picsum.photos/400/560?random=' + Date.now(),
       edition,
       rarity,
       aiHint: 'new card',
@@ -63,6 +66,19 @@ export default function NewCardPage() {
       description: `La carta "${name}" ha sido agregada.`,
     });
     router.push('/admin/cards');
+  };
+  
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const dataUrl = reader.result as string;
+        setImagePreview(dataUrl);
+        setImageDataUrl(dataUrl);
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   return (
@@ -151,12 +167,14 @@ export default function NewCardPage() {
                 />
               </div>
             </div>
-             <div className="grid gap-2">
-                <Label htmlFor="image">Imagen de la Carta</Label>
-                <Button variant="outline" type="button" className="w-full justify-start text-muted-foreground">
-                    <Upload className="mr-2 h-4 w-4" />
-                    Subir Imagen (Próximamente)
-                </Button>
+            <div className="grid gap-2">
+              <Label htmlFor="image">Imagen de la Carta</Label>
+              <Input id="image" type="file" onChange={handleImageChange} accept="image/*" />
+              {imagePreview && (
+                <div className="mt-4 relative aspect-[400/560] w-48">
+                  <Image src={imagePreview} alt="Vista previa de la carta" fill className="object-contain rounded-md" />
+                </div>
+              )}
             </div>
             <div className="flex justify-end gap-2">
               <Button

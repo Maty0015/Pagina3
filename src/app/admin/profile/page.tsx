@@ -16,6 +16,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Trash2, PlusCircle, Upload } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 export default function AdminProfilePage() {
   const { toast } = useToast();
@@ -23,6 +24,7 @@ export default function AdminProfilePage() {
   const [address, setAddress] = useState(storeProfile.address);
   const [hours, setHours] = useState(storeProfile.hours);
   const [mapImage, setMapImage] = useState(storeProfile.mapImage);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
 
 
   const handleHourChange = (index: number, field: 'days' | 'time', value: string) => {
@@ -39,6 +41,19 @@ export default function AdminProfilePage() {
     const newHours = hours.filter((_, i) => i !== index);
     setHours(newHours);
   }
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const dataUrl = reader.result as string;
+        setImagePreview(dataUrl);
+        setMapImage(dataUrl);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -82,10 +97,12 @@ export default function AdminProfilePage() {
             
             <div className="grid gap-2">
               <Label htmlFor="map-image">Imagen del Mapa</Label>
-              <Button variant="outline" type="button" className="w-full justify-start text-muted-foreground">
-                    <Upload className="mr-2 h-4 w-4" />
-                    Subir Imagen del Mapa (Próximamente)
-                </Button>
+              <Input id="map-image" type="file" onChange={handleImageChange} accept="image/*" />
+               {(imagePreview || mapImage) && (
+                  <div className="mt-4 relative aspect-video w-full max-w-sm">
+                    <Image src={imagePreview || mapImage} alt="Vista previa del mapa" fill className="object-cover rounded-md" />
+                  </div>
+                )}
             </div>
 
             <div className="grid gap-4">
