@@ -1,0 +1,167 @@
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { categories, cards, SingleCard } from '@/lib/data';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { useToast } from '@/hooks/use-toast';
+
+const rarities: SingleCard['rarity'][] = ['Ultra Real', 'Real', 'Promocional', 'Vasallo'];
+
+export default function NewCardPage() {
+  const router = useRouter();
+  const { toast } = useToast();
+  const [name, setName] = useState('');
+  const [edition, setEdition] = useState('');
+  const [price, setPrice] = useState('');
+  const [stock, setStock] = useState('');
+  const [format, setFormat] = useState('');
+  const [rarity, setRarity] = useState<SingleCard['rarity'] | ''>('');
+
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if(!rarity) {
+        toast({ title: "Error", description: "Debes seleccionar una rareza.", variant: "destructive" });
+        return;
+    }
+
+    const newCard: SingleCard = {
+      id: `card-${Date.now()}`,
+      name,
+      type: 'single',
+      format,
+      price: Number(price),
+      stock: Number(stock),
+      image: 'https://picsum.photos/400/560?random=' + Date.now(),
+      edition,
+      rarity,
+      aiHint: 'new card',
+    };
+
+    cards.push(newCard);
+
+    toast({
+      title: 'Carta creada',
+      description: `La carta "${name}" ha sido agregada.`,
+    });
+    router.push('/admin/cards');
+  };
+
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <Card className="max-w-2xl mx-auto">
+        <CardHeader>
+          <CardTitle className="font-headline text-3xl">
+            Agregar Nueva Carta (Single)
+          </CardTitle>
+          <CardDescription>
+            Completa los detalles de la nueva single.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="grid gap-6">
+            <div className="grid gap-2">
+              <Label htmlFor="name">Nombre de la Carta</Label>
+              <Input
+                id="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid gap-2">
+                <Label htmlFor="edition">Edición</Label>
+                <Input
+                  id="edition"
+                  value={edition}
+                  onChange={(e) => setEdition(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="format">Formato</Label>
+                <Select onValueChange={setFormat} value={format} required>
+                  <SelectTrigger id="format">
+                    <SelectValue placeholder="Selecciona un formato" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {categories.map((cat) => (
+                      <SelectItem key={cat.id} value={cat.slug}>
+                        {cat.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+               <div className="grid gap-2">
+                <Label htmlFor="rarity">Rareza</Label>
+                <Select onValueChange={(value) => setRarity(value as SingleCard['rarity'])} value={rarity} required>
+                  <SelectTrigger id="rarity">
+                    <SelectValue placeholder="Selecciona una rareza" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {rarities.map((r) => (
+                      <SelectItem key={r} value={r}>
+                        {r}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="price">Precio</Label>
+                <Input
+                  id="price"
+                  type="number"
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="stock">Stock</Label>
+                <Input
+                  id="stock"
+                  type="number"
+                  value={stock}
+                  onChange={(e) => setStock(e.target.value)}
+                  required
+                />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => router.back()}
+              >
+                Cancelar
+              </Button>
+              <Button type="submit">Agregar Carta</Button>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

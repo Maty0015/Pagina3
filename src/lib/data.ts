@@ -33,7 +33,7 @@ export type Category = {
   aiHint: string;
 };
 
-export const newArrivals: (Product | SingleCard)[] = [
+export let newArrivals: (Product | SingleCard)[] = [
   {
     id: 'prod-01',
     name: 'Caja de Mitos y Leyendas: Águila Imperial',
@@ -86,7 +86,7 @@ export const newArrivals: (Product | SingleCard)[] = [
   },
 ];
 
-export const categories: Category[] = [
+export let categories: Category[] = [
   {
     id: 'cat-01',
     name: 'Formato Imperio',
@@ -117,7 +117,7 @@ export const categories: Category[] = [
   },
 ];
 
-export const products: Product[] = [
+export let products: Product[] = [
   ...newArrivals.filter((item) => item.type === 'product') as Product[],
   {
     id: 'prod-03',
@@ -134,7 +134,7 @@ export const products: Product[] = [
   },
 ];
 
-export const cards: SingleCard[] = [
+export let cards: SingleCard[] = [
   ...newArrivals.filter((item) => item.type === 'single') as SingleCard[],
   {
     id: 'card-03',
@@ -186,4 +186,4 @@ export const cards: SingleCard[] = [
   },
 ];
 
-export const allItems = [...products, ...cards];
+export let allItems = [...products, ...cards];
