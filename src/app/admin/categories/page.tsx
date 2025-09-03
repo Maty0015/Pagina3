@@ -24,22 +24,17 @@ import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { Label } from '@/components/ui/label';
 import { useRouter } from 'next/navigation';
+import { useDataStore } from '@/hooks/use-data-store';
 
 
 export default function AdminCategoriesPage() {
-  const [categories, setCategories] = useState<Category[]>([]);
+  const { categories, addCategory, removeCategory } = useDataStore();
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategorySlug, setNewCategorySlug] = useState('');
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageDataUrl, setImageDataUrl] = useState<string>('');
   const { toast } = useToast();
   const router = useRouter();
-
-  useEffect(() => {
-    const freshCategories = require('@/lib/data').categories;
-    setCategories(freshCategories);
-  }, []);
-
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -63,9 +58,7 @@ export default function AdminCategoriesPage() {
         image: imageDataUrl || `https://picsum.photos/500/300?random=${Date.now()}`,
         aiHint: 'new category',
       };
-      const updatedCategories = [...categories, newCategory];
-      require('@/lib/data').categories = updatedCategories;
-      setCategories(updatedCategories);
+      addCategory(newCategory);
       setNewCategoryName('');
       setNewCategorySlug('');
       setImageDataUrl('');
@@ -84,11 +77,11 @@ export default function AdminCategoriesPage() {
 
   const handleDeleteCategory = (id: string) => {
     const categoryToDelete = categories.find((cat) => cat.id === id);
-    const updatedCategories = categories.filter((cat) => cat.id !== id);
-    require('@/lib/data').categories = updatedCategories;
-    setCategories(updatedCategories);
-    toast({ title: 'Categoría eliminada', description: categoryToDelete?.name });
-    router.refresh();
+    if(categoryToDelete){
+      removeCategory(id);
+      toast({ title: 'Categoría eliminada', description: categoryToDelete?.name });
+      router.refresh();
+    }
   };
 
   return (

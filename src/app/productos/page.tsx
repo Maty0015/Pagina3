@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { products, categories } from '@/lib/data';
 import { ProductCard } from '@/components/shared/product-card';
 import {
   Select,
@@ -10,9 +9,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useDataStore } from '@/hooks/use-data-store';
 
 export default function ProductsPage() {
   const [filter, setFilter] = useState('todos');
+  const { products, categories } = useDataStore();
 
   const filteredProducts =
     filter === 'todos'

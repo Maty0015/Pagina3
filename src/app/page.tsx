@@ -1,13 +1,16 @@
+'use client';
+
 import { NewArrivalsSlider } from '@/components/home/new-arrivals-slider';
 import { Button } from '@/components/ui/button';
-import { categories, newArrivals } from '@/lib/data';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Card, CardHeader } from '@/components/ui/card';
 import Image from 'next/image';
+import { useDataStore } from '@/hooks/use-data-store';
 
 
 export default function Home() {
+  const { categories, newArrivals } = useDataStore();
   return (
     <div className="container mx-auto px-4 py-8">
       <section className="text-center py-16 md:py-24">

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { categories, cards, SingleCard } from '@/lib/data';
+import { categories, SingleCard } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -23,12 +23,14 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Upload } from 'lucide-react';
 import Image from 'next/image';
+import { useDataStore } from '@/hooks/use-data-store';
 
 const rarities: SingleCard['rarity'][] = ['Ultra Real', 'Real', 'Promocional', 'Vasallo'];
 
 export default function NewCardPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { addCard, categories } = useDataStore();
   const [name, setName] = useState('');
   const [edition, setEdition] = useState('');
   const [price, setPrice] = useState('');
@@ -59,7 +61,7 @@ export default function NewCardPage() {
       aiHint: 'new card',
     };
 
-    cards.push(newCard);
+    addCard(newCard);
 
     toast({
       title: 'Carta creada',

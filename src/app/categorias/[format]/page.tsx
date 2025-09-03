@@ -1,23 +1,26 @@
+'use client';
 import { SingleCard } from '@/components/shared/single-card';
-import { cards, categories } from '@/lib/data';
 import { notFound } from 'next/navigation';
-
-export async function generateStaticParams() {
-  return categories.map((category) => ({
-    format: category.slug,
-  }));
-}
+import { useDataStore } from '@/hooks/use-data-store';
 
 export default function FormatPage({
   params,
 }: {
   params: { format: string };
 }) {
+  const { categories, cards } = useDataStore();
   const category = categories.find((c) => c.slug === params.format);
   const filteredCards = cards.filter((card) => card.format === params.format);
 
   if (!category) {
-    notFound();
+    // We can't use notFound() in client components in the same way
+    // We will just return null and let it be handled, or show a message.
+    // A better approach would be to check this at a higher level or redirect.
+     return (
+        <div className="container mx-auto px-4 py-12 text-center">
+            <h1 className="text-2xl font-bold">Categoría no encontrada</h1>
+        </div>
+     )
   }
 
   return (

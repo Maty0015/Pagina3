@@ -1,4 +1,5 @@
-import { cards } from '@/lib/data';
+'use client';
+
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import {
@@ -12,18 +13,15 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { CheckCircle, XCircle, ShoppingCart, Edit } from 'lucide-react';
 import Link from 'next/link';
-
-export async function generateStaticParams() {
-  return cards.map((card) => ({
-    id: card.id,
-  }));
-}
+import { useDataStore } from '@/hooks/use-data-store';
 
 export default function CardDetailPage({ params }: { params: { id: string } }) {
+  const { cards } = useDataStore();
   const card = cards.find((c) => c.id === params.id);
 
   if (!card) {
-    notFound();
+    // We need to wait for the store to be hydrated
+    return null;
   }
 
   const isAvailable = card.stock > 0;

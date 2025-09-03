@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 import { cards as initialCards, SingleCard } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,30 +23,21 @@ import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { useRouter } from 'next/navigation';
+import { useDataStore } from '@/hooks/use-data-store';
 
 export default function AdminCardsPage() {
-  const [cards, setCards] = useState<SingleCard[]>([]);
+  const { cards, setCards, removeCard } = useDataStore();
   const { toast } = useToast();
   const router = useRouter();
 
-  useEffect(() => {
-    // This will force a re-fetch of data on page load/re-focus
-    // to get the latest version from our "database" (the JSON file)
-    const freshCards = require('@/lib/data').cards;
-    setCards(freshCards);
-  }, []);
 
   const handleDeleteCard = (id: string) => {
     const cardToDelete = cards.find((c) => c.id === id);
-    // In a real app, this would be an API call.
-    // For this prototype, we'll filter the array and "lose" the data on refresh
-    // unless we write it back to the source, which we can't do in this environment.
-    const updatedCards = cards.filter((p) => p.id !== id);
-    // This is a mock of updating the data source.
-    require('@/lib/data').cards = updatedCards; 
-    setCards(updatedCards);
-    toast({ title: 'Carta eliminada', description: cardToDelete?.name });
-    router.refresh();
+    if (cardToDelete) {
+      removeCard(id);
+      toast({ title: 'Carta eliminada', description: cardToDelete.name });
+      router.refresh();
+    }
   };
 
   return (

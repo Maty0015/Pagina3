@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { categories, products } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -24,10 +23,12 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Upload } from 'lucide-react';
 import Image from 'next/image';
+import { useDataStore } from '@/hooks/use-data-store';
 
 export default function NewProductPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { addProduct, categories } = useDataStore();
   const [name, setName] = useState('');
   const [edition, setEdition] = useState('');
   const [price, setPrice] = useState('');
@@ -54,7 +55,7 @@ export default function NewProductPage() {
       aiHint: 'new product',
     };
 
-    products.push(newProduct);
+    addProduct(newProduct);
 
     toast({
       title: 'Producto creado',

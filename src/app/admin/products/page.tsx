@@ -22,25 +22,22 @@ import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useDataStore } from '@/hooks/use-data-store';
 
 
 export default function AdminProductsPage() {
-  const [products, setProducts] = useState<Product[]>([]);
+  const { products, removeProduct } = useDataStore();
   const { toast } = useToast();
   const router = useRouter();
 
-  useEffect(() => {
-    const freshProducts = require('@/lib/data').products;
-    setProducts(freshProducts);
-  }, []);
 
   const handleDeleteProduct = (id: string) => {
     const productToDelete = products.find((p) => p.id === id);
-    const updatedProducts = products.filter((p) => p.id !== id);
-    require('@/lib/data').products = updatedProducts;
-    setProducts(updatedProducts);
-    toast({ title: 'Producto eliminado', description: productToDelete?.name });
-    router.refresh();
+    if(productToDelete){
+        removeProduct(id);
+        toast({ title: 'Producto eliminado', description: productToDelete.name });
+        router.refresh();
+    }
   };
 
   return (

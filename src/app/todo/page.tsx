@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { allItems, categories } from '@/lib/data';
 import { ProductCard } from '@/components/shared/product-card';
 import { SingleCard } from '@/components/shared/single-card';
 import {
@@ -11,9 +10,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useDataStore } from '@/hooks/use-data-store';
 
 export default function EverythingPage() {
   const [formatFilter, setFormatFilter] = useState('todos');
+  const { allItems, categories } = useDataStore();
 
   const filteredItems =
     formatFilter === 'todos'

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { cards, categories } from '@/lib/data';
 import { SingleCard } from '@/components/shared/single-card';
 import {
   Select,
@@ -10,6 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useDataStore } from '@/hooks/use-data-store';
 
 const rarities = ['Ultra Real', 'Real', 'Promocional', 'Vasallo'];
 
@@ -17,6 +17,7 @@ export default function SinglesPage() {
   const [formatFilter, setFormatFilter] = useState('todos');
   const [rarityFilter, setRarityFilter] = useState('todas');
   const [sortOrder, setSortOrder] = useState('desc');
+  const { cards, categories } = useDataStore();
 
   const filteredAndSortedCards = cards
     .filter((card) => {

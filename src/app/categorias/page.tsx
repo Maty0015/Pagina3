@@ -1,10 +1,12 @@
-import { categories } from '@/lib/data';
+'use client';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Card, CardHeader } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
+import { useDataStore } from '@/hooks/use-data-store';
 
 export default function CategoriesPage() {
+  const { categories } = useDataStore();
   return (
     <div className="container mx-auto px-4 py-12">
       <header className="text-center mb-12">
