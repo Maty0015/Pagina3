@@ -1,0 +1,110 @@
+'use client';
+
+import { use } from 'react';
+import { notFound } from 'next/navigation';
+import Image from 'next/image';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { CheckCircle, XCircle, ShoppingCart, Edit } from 'lucide-react';
+import Link from 'next/link';
+import { useDataStore } from '@/hooks/use-data-store';
+
+export default function ProductDetailPage({
+  params,
+}: {
+  params: { id: string };
+}) {
+  const resolvedParams = use(params);
+  const { products } = useDataStore();
+  const product = products.find((p) => p.id === resolvedParams.id);
+
+  if (!product) {
+    // We need to wait for the store to be hydrated
+    return null;
+  }
+
+  const isAvailable = product.stock > 0;
+
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+        <div className="flex justify-center items-start">
+          <Card className="overflow-hidden w-full max-w-lg sticky top-24">
+            <div className="aspect-video relative">
+              <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-contain"
+                data-ai-hint={product.aiHint}
+              />
+            </div>
+          </Card>
+        </div>
+        <div>
+          <Card>
+            <CardHeader>
+              <CardTitle className="font-headline text-4xl font-bold text-primary">
+                {product.name}
+              </CardTitle>
+              <CardDescription className="text-lg pt-2">
+                Edición: {product.edition}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="flex gap-2">
+                <Badge variant="secondary" className="text-base px-3 py-1">
+                  {product.format}
+                </Badge>
+              </div>
+
+               <p className="text-muted-foreground">{product.description}</p>
+
+              <div className="text-5xl font-bold text-primary">
+                ${product.price.toLocaleString('es-CL')}
+              </div>
+
+              <div className="flex items-center gap-2">
+                {isAvailable ? (
+                  <CheckCircle className="h-6 w-6 text-green-600" />
+                ) : (
+                  <XCircle className="h-6 w-6 text-red-600" />
+                )}
+                <span
+                  className={`text-lg font-medium ${
+                    isAvailable ? 'text-green-700' : 'text-red-700'
+                  }`}
+                >
+                  {isAvailable ? 'En Stock' : 'Agotado'}
+                  {isAvailable && ` (${product.stock} disponibles)`}
+                </span>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Button size="lg" disabled={!isAvailable}>
+                  <ShoppingCart className="mr-2 h-5 w-5" />
+                  Agregar al Carro
+                </Button>
+                 <Button size="lg" variant="outline" asChild>
+                  <Link href="/admin">
+                    <Edit className="mr-2 h-5 w-5" />
+                    Editar Producto
+                  </Link>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}
