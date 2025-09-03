@@ -11,6 +11,9 @@ import { useDataStore } from '@/hooks/use-data-store';
 
 export default function Home() {
   const { categories, newArrivals } = useDataStore();
+  
+  if(!categories || !newArrivals) return null;
+
   return (
     <div className="container mx-auto px-4 py-8">
       <section className="text-center py-16 md:py-24">

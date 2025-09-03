@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import {
@@ -29,10 +29,40 @@ interface DataStore {
 
 const DataStoreContext = createContext<DataStore | undefined>(undefined);
 
+const useLocalStorage = <T,>(key: string, initialValue: T) => {
+  const [storedValue, setStoredValue] = useState<T>(() => {
+    if (typeof window === 'undefined') {
+      return initialValue;
+    }
+    try {
+      const item = window.localStorage.getItem(key);
+      return item ? JSON.parse(item) : initialValue;
+    } catch (error) {
+      console.log(error);
+      return initialValue;
+    }
+  });
+
+  const setValue = (value: T | ((val: T) => T)) => {
+    try {
+      const valueToStore = value instanceof Function ? value(storedValue) : value;
+      setStoredValue(valueToStore);
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem(key, JSON.stringify(valueToStore));
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  return [storedValue, setValue] as const;
+};
+
+
 export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
-  const [products, setProducts] = useState<Product[]>(initialProducts);
-  const [cards, setCards] = useState<SingleCard[]>(initialCards);
-  const [categories, setCategories] = useState<Category[]>(initialCategories);
+  const [products, setProducts] = useLocalStorage<Product[]>('products', initialProducts);
+  const [cards, setCards] = useLocalStorage<SingleCard[]>('cards', initialCards);
+  const [categories, setCategories] = useLocalStorage<Category[]>('categories', initialCategories);
   const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
@@ -65,7 +95,7 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
 
 
   const allItems = [...products, ...cards];
-  const newArrivals = [...products.slice(0, 2), ...cards.slice(0, 2)];
+  const newArrivals = [...products.slice(-2), ...cards.slice(-4)];
 
   const value = {
     products,
