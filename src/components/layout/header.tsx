@@ -1,6 +1,8 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   MoreVertical,
   User,
@@ -42,6 +44,24 @@ const filterLinks = [
 
 
 export function Header() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const router = useRouter();
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchTerm.trim()) {
+      router.push(`/search?q=${encodeURIComponent(searchTerm.trim())}`);
+    }
+  };
+  
+  const handleSearchMobile = (e: React.FormEvent, closeSheet: () => void) => {
+    e.preventDefault();
+    if (searchTerm.trim()) {
+      router.push(`/search?q=${encodeURIComponent(searchTerm.trim())}`);
+      closeSheet();
+    }
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center gap-4">
@@ -63,10 +83,17 @@ export function Header() {
                 <Logo />
               </div>
                <div className="px-4 py-2">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input placeholder="Buscar productos..." className="pl-9" />
-                </div>
+                <form onSubmit={(e) => handleSearchMobile(e, () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })))}>
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input 
+                      placeholder="Buscar productos..." 
+                      className="pl-9" 
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                  </div>
+                </form>
               </div>
               <nav className="flex flex-col gap-4 py-4 px-4">
                 {navLinks.map((link) => (
@@ -137,10 +164,17 @@ export function Header() {
         
         <div className="hidden md:flex flex-1 items-center justify-center">
             <div className="w-full max-w-sm">
+              <form onSubmit={handleSearch}>
                 <div className="relative">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input placeholder="Buscar cartas, productos..." className="pl-9 h-9" />
+                    <Input 
+                      placeholder="Buscar cartas, productos..." 
+                      className="pl-9 h-9" 
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                    />
                 </div>
+              </form>
             </div>
         </div>
 
