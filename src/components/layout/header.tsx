@@ -3,12 +3,12 @@
 import Link from 'next/link';
 import {
   MoreVertical,
-  Search,
   User,
   LayoutGrid,
   Box,
   Sparkles,
   Menu,
+  ChevronDown,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -26,11 +26,19 @@ import {
   SheetClose,
 } from '@/components/ui/sheet';
 import { Logo } from '../logo';
+import { cn } from '@/lib/utils';
 
 const navLinks = [
+  { href: '/', label: 'Inicio' },
   { href: '/categorias', label: 'Categorías' },
-  { href: '/perfil', label: 'Perfil' },
 ];
+
+const filterLinks = [
+  { href: '/productos', label: 'Productos', icon: Box },
+  { href: '/singles', label: 'Singles', icon: Sparkles },
+  { href: '/todo', label: 'Todo', icon: LayoutGrid },
+];
+
 
 export function Header() {
   return (
@@ -64,9 +72,29 @@ export function Header() {
                     </Link>
                   </SheetClose>
                 ))}
+                 <SheetClose asChild>
+                    <Link
+                      href={'/todo'}
+                      className="text-lg font-medium hover:text-primary"
+                    >
+                      Filtro
+                    </Link>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <Link
+                      href={'/perfil'}
+                      className="text-lg font-medium hover:text-primary"
+                    >
+                      Perfil
+                    </Link>
+                  </SheetClose>
               </nav>
             </SheetContent>
           </Sheet>
+        </div>
+        
+        <div className='md:hidden flex-1'>
+            <Logo />
         </div>
 
         {/* Desktop Navigation */}
@@ -80,41 +108,33 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-        </nav>
-
-        <div className="flex flex-1 items-center justify-end gap-2">
-          {/* Filter Dropdown */}
+            {/* Filter Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Search className="h-5 w-5" />
-                <span className="sr-only">Filtro</span>
-              </Button>
+                <Button variant="ghost" className='p-0'>
+                    Filtro <ChevronDown className="ml-1 h-4 w-4" />
+                </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Filtrar por</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link href="/productos" className="flex items-center gap-2">
-                  <Box className="h-4 w-4" />
-                  <span>Productos</span>
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/singles" className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4" />
-                  <span>Singles</span>
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/todo" className="flex items-center gap-2">
-                  <LayoutGrid className="h-4 w-4" />
-                  <span>Todo</span>
-                </Link>
-              </DropdownMenuItem>
+            <DropdownMenuContent align="start">
+              {filterLinks.map((link) => (
+                 <DropdownMenuItem key={link.href} asChild>
+                    <Link href={link.href} className="flex items-center gap-2">
+                        <link.icon className="h-4 w-4" />
+                        <span>{link.label}</span>
+                    </Link>
+                 </DropdownMenuItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
+        </nav>
 
+        <div className="flex flex-1 items-center justify-end gap-4">
+          <Link
+              href="/perfil"
+              className="hidden md:block text-sm font-medium transition-colors hover:text-primary"
+            >
+              Perfil
+          </Link>
           {/* Admin Menu */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
