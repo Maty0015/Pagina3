@@ -1,4 +1,6 @@
 'use client';
+
+import { use } from 'react';
 import { SingleCard } from '@/components/shared/single-card';
 import { notFound } from 'next/navigation';
 import { useDataStore } from '@/hooks/use-data-store';
@@ -16,11 +18,11 @@ export default function FormatPage({
     // We can't use notFound() in client components in the same way
     // We will just return null and let it be handled, or show a message.
     // A better approach would be to check this at a higher level or redirect.
-     return (
-        <div className="container mx-auto px-4 py-12 text-center">
-            <h1 className="text-2xl font-bold">Categoría no encontrada</h1>
-        </div>
-     )
+    return (
+      <div className="container mx-auto px-4 py-12 text-center">
+        <h1 className="text-2xl font-bold">Categoría no encontrada</h1>
+      </div>
+    );
   }
 
   return (

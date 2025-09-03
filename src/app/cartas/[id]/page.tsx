@@ -1,5 +1,6 @@
 'use client';
 
+import { use } from 'react';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import {
@@ -15,7 +16,11 @@ import { CheckCircle, XCircle, ShoppingCart, Edit } from 'lucide-react';
 import Link from 'next/link';
 import { useDataStore } from '@/hooks/use-data-store';
 
-export default function CardDetailPage({ params }: { params: { id: string } }) {
+export default function CardDetailPage({
+  params,
+}: {
+  params: { id: string };
+}) {
   const { cards } = useDataStore();
   const card = cards.find((c) => c.id === params.id);
 
