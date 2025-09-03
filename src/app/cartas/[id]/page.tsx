@@ -21,8 +21,9 @@ export default function CardDetailPage({
 }: {
   params: { id: string };
 }) {
+  const resolvedParams = use(params);
   const { cards } = useDataStore();
-  const card = cards.find((c) => c.id === params.id);
+  const card = cards.find((c) => c.id === resolvedParams.id);
 
   if (!card) {
     // We need to wait for the store to be hydrated
