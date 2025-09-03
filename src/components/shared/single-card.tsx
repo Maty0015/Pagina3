@@ -19,7 +19,7 @@ export function SingleCard({ card }: SingleCardProps) {
   return (
     <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
       <CardHeader className="p-0">
-        <Link href={`/cartas/${card.id}`} target="_blank" rel="noopener noreferrer">
+        <Link href={`/cartas/${card.id}`}>
           <div className="aspect-[400/560] relative w-full">
             <Image
               src={card.image}
@@ -34,7 +34,7 @@ export function SingleCard({ card }: SingleCardProps) {
       </CardHeader>
       <CardContent className="p-4 flex-grow">
         <h3 className="font-headline font-semibold text-lg truncate">
-          <Link href={`/cartas/${card.id}`} target="_blank" rel="noopener noreferrer">
+          <Link href={`/cartas/${card.id}`}>
             {card.name}
           </Link>
         </h3>
@@ -48,7 +48,7 @@ export function SingleCard({ card }: SingleCardProps) {
           ${card.price.toLocaleString('es-CL')}
         </p>
         <Button asChild variant="ghost" size="sm">
-          <Link href={`/cartas/${card.id}`} target="_blank" rel="noopener noreferrer">
+          <Link href={`/cartas/${card.id}`}>
             <Eye className="mr-2 h-4 w-4" /> Ver
           </Link>
         </Button>
