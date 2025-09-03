@@ -9,6 +9,7 @@ import {
   Sparkles,
   Menu,
   ChevronDown,
+  Search,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -26,7 +27,7 @@ import {
   SheetClose,
 } from '@/components/ui/sheet';
 import { Logo } from '../logo';
-import { cn } from '@/lib/utils';
+import { Input } from '../ui/input';
 
 const navLinks = [
   { href: '/', label: 'Inicio' },
@@ -43,7 +44,7 @@ const filterLinks = [
 export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center">
+      <div className="container flex h-16 items-center gap-4">
         <div className="mr-4 hidden md:flex">
           <Logo />
         </div>
@@ -61,7 +62,13 @@ export function Header() {
               <div className="py-4">
                 <Logo />
               </div>
-              <nav className="flex flex-col gap-4 py-4">
+               <div className="px-4 py-2">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input placeholder="Buscar productos..." className="pl-9" />
+                </div>
+              </div>
+              <nav className="flex flex-col gap-4 py-4 px-4">
                 {navLinks.map((link) => (
                   <SheetClose asChild key={link.href}>
                     <Link
@@ -127,8 +134,17 @@ export function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
         </nav>
+        
+        <div className="hidden md:flex flex-1 items-center justify-center">
+            <div className="w-full max-w-sm">
+                <div className="relative">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input placeholder="Buscar cartas, productos..." className="pl-9 h-9" />
+                </div>
+            </div>
+        </div>
 
-        <div className="flex flex-1 items-center justify-end gap-4">
+        <div className="flex items-center justify-end gap-4 md:gap-2">
           <Link
               href="/perfil"
               className="hidden md:block text-sm font-medium transition-colors hover:text-primary"
