@@ -10,9 +10,10 @@ export default function FormatPage({
 }: {
   params: { format: string };
 }) {
+  const resolvedParams = use(params);
   const { categories, cards } = useDataStore();
-  const category = categories.find((c) => c.slug === params.format);
-  const filteredCards = cards.filter((card) => card.format === params.format);
+  const category = categories.find((c) => c.slug === resolvedParams.format);
+  const filteredCards = cards.filter((card) => card.format === resolvedParams.format);
 
   if (!category) {
     // We can't use notFound() in client components in the same way
