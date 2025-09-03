@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Card,
   CardContent,
@@ -7,32 +9,20 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { PlusCircle, List, Tag, Box, Store } from 'lucide-react';
+import { PlusCircle, List, Tag, Box, Store, CreditCard } from 'lucide-react';
 import Link from 'next/link';
 
 const adminActions = [
-  {
-    title: 'Agregar Producto',
-    description: 'Añade un nuevo producto sellado a la tienda.',
-    icon: Box,
-    href: '/admin/products/new',
-  },
-  {
+   {
     title: 'Ver Productos',
     description: 'Edita o elimina productos existentes.',
-    icon: List,
+    icon: Box,
     href: '/admin/products',
-  },
-  {
-    title: 'Agregar Carta',
-    description: 'Añade una nueva single a la tienda.',
-    icon: PlusCircle,
-    href: '/admin/cards/new',
   },
   {
     title: 'Ver Cartas',
     description: 'Edita o elimina singles existentes.',
-    icon: List,
+    icon: CreditCard,
     href: '/admin/cards',
   },
   {
@@ -51,13 +41,13 @@ const adminActions = [
 
 export default function AdminDashboardPage() {
   return (
-    <div className="container mx-auto px-4 py-12">
-      <header className="mb-12">
+    <div>
+      <header className="mb-8">
         <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary">
           Panel de Administración
         </h1>
         <p className="mt-3 text-lg text-muted-foreground">
-          Gestiona el contenido de tu tienda.
+          Selecciona una acción para empezar a gestionar tu tienda.
         </p>
       </header>
 

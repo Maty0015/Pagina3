@@ -1,7 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { products as initialProducts, Product } from '@/lib/data';
+import { useDataStore } from '@/hooks/use-data-store';
 import { Button } from '@/components/ui/button';
 import {
   Table,
@@ -22,7 +21,6 @@ import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useDataStore } from '@/hooks/use-data-store';
 
 
 export default function AdminProductsPage() {
@@ -36,12 +34,11 @@ export default function AdminProductsPage() {
     if(productToDelete){
         removeProduct(id);
         toast({ title: 'Producto eliminado', description: productToDelete.name });
-        router.refresh();
     }
   };
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div>
       <header className="mb-8 flex items-center justify-between">
         <div>
           <h1 className="font-headline text-4xl font-bold text-primary">
@@ -76,13 +73,15 @@ export default function AdminProductsPage() {
               {products.map((product) => (
                 <TableRow key={product.id}>
                   <TableCell>
-                    <Image
-                      src={product.image}
-                      alt={product.name}
-                      width={60}
-                      height={40}
-                      className="rounded-md object-cover"
-                    />
+                     <div className='relative w-20 h-14'>
+                        <Image
+                        src={product.image}
+                        alt={product.name}
+                        fill
+                        sizes="80px"
+                        className="rounded-md object-cover"
+                        />
+                     </div>
                   </TableCell>
                   <TableCell className="font-medium">{product.name}</TableCell>
                   <TableCell>{product.edition}</TableCell>

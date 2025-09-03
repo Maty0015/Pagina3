@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { categories as initialCategories, Category } from '@/lib/data';
+import { useState } from 'react';
+import { Category } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -23,7 +23,6 @@ import { Trash2, Edit, PlusCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { Label } from '@/components/ui/label';
-import { useRouter } from 'next/navigation';
 import { useDataStore } from '@/hooks/use-data-store';
 
 
@@ -34,7 +33,6 @@ export default function AdminCategoriesPage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageDataUrl, setImageDataUrl] = useState<string>('');
   const { toast } = useToast();
-  const router = useRouter();
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -64,7 +62,6 @@ export default function AdminCategoriesPage() {
       setImageDataUrl('');
       setImagePreview(null);
       toast({ title: 'Categoría agregada', description: newCategory.name });
-      router.refresh();
 
     } else {
       toast({
@@ -80,12 +77,11 @@ export default function AdminCategoriesPage() {
     if(categoryToDelete){
       removeCategory(id);
       toast({ title: 'Categoría eliminada', description: categoryToDelete?.name });
-      router.refresh();
     }
   };
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div>
       <header className="mb-8">
         <h1 className="font-headline text-4xl font-bold text-primary">
           Gestionar Categorías
@@ -101,9 +97,6 @@ export default function AdminCategoriesPage() {
             <PlusCircle className="h-5 w-5" />
             Agregar Nueva Categoría
           </CardTitle>
-          <CardDescription>
-            Crea una nueva categoría para tus productos y cartas.
-          </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4">
           <div className="grid sm:grid-cols-2 gap-4">

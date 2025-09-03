@@ -84,7 +84,7 @@ export default function NewCardPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div>
       <Card className="max-w-2xl mx-auto">
         <CardHeader>
           <CardTitle className="font-headline text-3xl">

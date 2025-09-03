@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, use } from 'react';
-import { cards as initialCards, SingleCard } from '@/lib/data';
+import { use } from 'react';
+import { SingleCard } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import {
   Table,
@@ -26,7 +26,7 @@ import { useRouter } from 'next/navigation';
 import { useDataStore } from '@/hooks/use-data-store';
 
 export default function AdminCardsPage() {
-  const { cards, setCards, removeCard } = useDataStore();
+  const { cards, removeCard } = useDataStore();
   const { toast } = useToast();
   const router = useRouter();
 
@@ -36,12 +36,11 @@ export default function AdminCardsPage() {
     if (cardToDelete) {
       removeCard(id);
       toast({ title: 'Carta eliminada', description: cardToDelete.name });
-      router.refresh();
     }
   };
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div>
       <header className="mb-8 flex items-center justify-between">
         <div>
           <h1 className="font-headline text-4xl font-bold text-primary">
@@ -76,13 +75,15 @@ export default function AdminCardsPage() {
               {cards.map((card) => (
                 <TableRow key={card.id}>
                   <TableCell>
-                    <Image
-                      src={card.image}
-                      alt={card.name}
-                      width={40}
-                      height={56}
-                      className="rounded-sm object-cover"
-                    />
+                    <div className='relative w-10 h-14'>
+                      <Image
+                        src={card.image}
+                        alt={card.name}
+                        fill
+                        sizes="40px"
+                        className="rounded-sm object-cover"
+                      />
+                    </div>
                   </TableCell>
                   <TableCell className="font-medium">{card.name}</TableCell>
                    <TableCell>
