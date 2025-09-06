@@ -73,9 +73,46 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-20 items-center justify-between gap-4">
-        {/* Mobile Menu */}
-        <div className="md:hidden">
+      <div className="container flex h-20 items-center">
+
+        {/* --- LEFT SECTION --- */}
+        <div className="flex items-center gap-6">
+            <div className="hidden md:flex">
+              <Logo />
+            </div>
+             {/* Desktop Navigation */}
+            <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
+            {navLinks.map((link) => (
+                <Link
+                key={link.href}
+                href={link.href}
+                className="transition-colors hover:text-primary"
+                >
+                {link.label}
+                </Link>
+            ))}
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className='p-0'>
+                        Filtro <ChevronDown className="ml-1 h-4 w-4" />
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start">
+                {filterLinks.map((link) => (
+                    <DropdownMenuItem key={link.href} asChild>
+                        <Link href={link.href} className="flex items-center gap-2">
+                            <link.icon className="h-4 w-4" />
+                            <span>{link.label}</span>
+                        </Link>
+                    </DropdownMenuItem>
+                ))}
+                </DropdownMenuContent>
+            </DropdownMenu>
+            </nav>
+        </div>
+
+        {/* --- MOBILE --- */}
+        <div className="md:hidden flex items-center">
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
@@ -83,7 +120,7 @@ export function Header() {
                 <span className="sr-only">Abrir Menú</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="left">
+            <SheetContent side="left" className="w-full max-w-xs">
               <div className="py-4">
                 <Logo />
               </div>
@@ -131,47 +168,11 @@ export function Header() {
             </SheetContent>
           </Sheet>
         </div>
-        
-        <div className="flex items-center gap-6">
-            <div className="hidden md:flex">
-              <Logo />
-            </div>
-             {/* Desktop Navigation */}
-            <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
-            {navLinks.map((link) => (
-                <Link
-                key={link.href}
-                href={link.href}
-                className="transition-colors hover:text-primary"
-                >
-                {link.label}
-                </Link>
-            ))}
-                {/* Filter Dropdown */}
-            <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className='p-0'>
-                        Filtro <ChevronDown className="ml-1 h-4 w-4" />
-                    </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start">
-                {filterLinks.map((link) => (
-                    <DropdownMenuItem key={link.href} asChild>
-                        <Link href={link.href} className="flex items-center gap-2">
-                            <link.icon className="h-4 w-4" />
-                            <span>{link.label}</span>
-                        </Link>
-                    </DropdownMenuItem>
-                ))}
-                </DropdownMenuContent>
-            </DropdownMenu>
-            </nav>
-        </div>
-        
         <div className='md:hidden flex-1 flex justify-center'>
             <Logo />
         </div>
         
+        {/* --- CENTER SECTION --- */}
         <div className="flex-1 hidden md:flex justify-center px-8">
               <div className="w-full max-w-sm">
                 <form onSubmit={handleSearch}>
@@ -188,12 +189,12 @@ export function Header() {
               </div>
         </div>
 
+        {/* --- RIGHT SECTION --- */}
         <div className="flex items-center justify-end gap-2">
           <Button variant="ghost" asChild className="hidden md:inline-flex">
               <Link href="/perfil">Perfil</Link>
           </Button>
 
-          {/* Admin Menu */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon">
