@@ -15,7 +15,7 @@ export function Logo({ logoUrl }: LogoProps) {
 
   return (
     <Link href="/" className="flex items-center gap-2 group">
-      <Image src={finalLogoUrl} alt="La Ira del Nahuel Logo" width={150} height={40} className="object-contain h-10 w-auto" />
+      <Image src={finalLogoUrl} alt="La Ira del Nahuel Logo" width={200} height={53} className="object-contain h-14 w-auto" />
     </Link>
   );
 }

@@ -117,7 +117,7 @@ export default function AdminProfilePage() {
                 <Input id="logo-image" type="file" onChange={handleLogoChange} accept="image/*" className='max-w-sm'/>
                 <div className='mt-2'>
                     {logoPreview ? (
-                      <Image src={logoPreview} alt="Vista previa del logo" width={150} height={40} className="object-contain h-12 w-auto" />
+                      <Image src={logoPreview} alt="Vista previa del logo" width={200} height={53} className="object-contain h-14 w-auto" />
                     ) : (
                       <Logo logoUrl={logo}/>
                     )}
