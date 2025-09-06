@@ -16,7 +16,7 @@ export default function Home() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <section className="text-center py-12 md:py-16">
+      <section className="text-center py-8 md:py-10">
         <h1 className="font-headline text-4xl md:text-6xl font-bold text-primary tracking-tighter">
           La Ira del Nahuel
         </h1>
@@ -49,13 +49,23 @@ export default function Home() {
         </h2>
          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {news.slice(0, 3).map((post) => (
-            <Card key={post.id} className="flex flex-col">
-              <CardHeader>
-                <CardTitle>{post.title}</CardTitle>
-                <CardDescription>{new Date(post.date).toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' })}</CardDescription>
+            <Card key={post.id} className="flex flex-col overflow-hidden">
+              <CardHeader className='p-0'>
+                 <div className="aspect-video relative w-full">
+                    <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover"
+                    data-ai-hint={post.aiHint}
+                    />
+                </div>
               </CardHeader>
-              <CardContent className="flex-grow">
-                <p className="text-muted-foreground whitespace-pre-wrap">{post.content}</p>
+              <CardContent className="flex-grow p-4">
+                <CardTitle className="text-xl font-headline">{post.title}</CardTitle>
+                <CardDescription className="text-xs pt-1">{new Date(post.date).toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' })}</CardDescription>
+                <p className="text-muted-foreground whitespace-pre-wrap mt-3 text-sm">{post.content}</p>
               </CardContent>
             </Card>
           ))}

@@ -46,6 +46,8 @@ export type NewsPost = {
   title: string;
   date: string;
   content: string;
+  image: string;
+  aiHint: string;
 };
 
 export type StoreProfile = {

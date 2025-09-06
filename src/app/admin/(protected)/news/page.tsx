@@ -22,12 +22,29 @@ import {
 } from '@/components/ui/card';
 import { Trash2, Edit, PlusCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { Label } from '@/components/ui/label';
+import Image from 'next/image';
 
 export default function AdminNewsPage() {
   const { news, addNewsPost, removeNewsPost } = useDataStore();
   const [newTitle, setNewTitle] = useState('');
   const [newContent, setNewContent] = useState('');
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageDataUrl, setImageDataUrl] = useState<string>('');
   const { toast } = useToast();
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const dataUrl = reader.result as string;
+        setImagePreview(dataUrl);
+        setImageDataUrl(dataUrl);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const handleAddPost = () => {
     if (newTitle.trim() && newContent.trim()) {
@@ -36,10 +53,14 @@ export default function AdminNewsPage() {
         title: newTitle,
         content: newContent,
         date: new Date().toISOString(),
+        image: imageDataUrl || `https://picsum.photos/600/400?random=${Date.now()}`,
+        aiHint: 'news post',
       };
       addNewsPost(newPost);
       setNewTitle('');
       setNewContent('');
+      setImageDataUrl('');
+      setImagePreview(null);
       toast({ title: 'Noticia agregada', description: newPost.title });
     } else {
       toast({
@@ -88,6 +109,15 @@ export default function AdminNewsPage() {
             onChange={(e) => setNewContent(e.target.value)}
             rows={5}
           />
+           <div className="grid gap-2">
+                <Label htmlFor="image">Imagen de la Noticia</Label>
+                <Input id="image" type="file" onChange={handleImageChange} accept="image/*" />
+                {imagePreview && (
+                  <div className="mt-4 relative aspect-video w-full max-w-sm">
+                    <Image src={imagePreview} alt="Vista previa de la noticia" fill className="object-cover rounded-md" />
+                  </div>
+                )}
+            </div>
           <Button onClick={handleAddPost}>Agregar Noticia</Button>
         </CardContent>
       </Card>
