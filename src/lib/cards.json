@@ -9,7 +9,8 @@
     "image": "/signo-amarillo.jpg",
     "rarity": "Ultra Real",
     "edition": "Bestiario",
-    "aiHint": "yellow sign"
+    "aiHint": "yellow sign",
+    "featured": true
   },
   {
     "id": "card-02",
@@ -21,7 +22,8 @@
     "image": "https://picsum.photos/400/560",
     "rarity": "Real",
     "edition": "El Reto",
-    "aiHint": "fantasy ritual"
+    "aiHint": "fantasy ritual",
+    "featured": true
   },
   {
     "id": "card-03",
@@ -33,7 +35,8 @@
     "image": "https://picsum.photos/400/560",
     "rarity": "Ultra Real",
     "edition": "Águila Imperial",
-    "aiHint": "egyptian god"
+    "aiHint": "egyptian god",
+    "featured": true
   },
   {
     "id": "card-04",
@@ -45,7 +48,8 @@
     "image": "https://picsum.photos/400/560",
     "rarity": "Real",
     "edition": "Águila Imperial",
-    "aiHint": "holy light"
+    "aiHint": "holy light",
+    "featured": false
   },
   {
     "id": "card-05",
@@ -57,7 +61,8 @@
     "image": "https://picsum.photos/400/560",
     "rarity": "Promocional",
     "edition": "El Reto",
-    "aiHint": "fantasy emperor"
+    "aiHint": "fantasy emperor",
+    "featured": false
   },
   {
     "id": "card-06",
@@ -69,6 +74,7 @@
     "image": "https://picsum.photos/400/560",
     "rarity": "Vasallo",
     "edition": "Furia",
-    "aiHint": "fantasy knight"
+    "aiHint": "fantasy knight",
+    "featured": false
   }
 ]

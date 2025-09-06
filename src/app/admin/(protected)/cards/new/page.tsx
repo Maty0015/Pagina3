@@ -24,6 +24,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Upload } from 'lucide-react';
 import Image from 'next/image';
 import { useDataStore } from '@/hooks/use-data-store';
+import { Switch } from '@/components/ui/switch';
 
 const rarities: SingleCard['rarity'][] = ['Ultra Real', 'Real', 'Promocional', 'Vasallo'];
 
@@ -37,6 +38,7 @@ export default function NewCardPage() {
   const [stock, setStock] = useState('');
   const [format, setFormat] = useState('');
   const [rarity, setRarity] = useState<SingleCard['rarity'] | ''>('');
+  const [featured, setFeatured] = useState(false);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageDataUrl, setImageDataUrl] = useState<string>('');
 
@@ -59,6 +61,7 @@ export default function NewCardPage() {
       edition,
       rarity,
       aiHint: 'new card',
+      featured,
     };
 
     addCard(newCard);
@@ -177,6 +180,10 @@ export default function NewCardPage() {
                   <Image src={imagePreview} alt="Vista previa de la carta" fill className="object-contain rounded-md" />
                 </div>
               )}
+            </div>
+            <div className="flex items-center space-x-2">
+              <Switch id="featured" checked={featured} onCheckedChange={setFeatured} />
+              <Label htmlFor="featured">Destacar en Novedades</Label>
             </div>
             <div className="flex justify-end gap-2">
               <Button

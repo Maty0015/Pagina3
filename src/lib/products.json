@@ -10,7 +10,8 @@
     "description": "Caja sellada con 24 sobres de la edición Águila Imperial.",
     "edition": "Águila Imperial",
     "gallery": [],
-    "aiHint": "fantasy box"
+    "aiHint": "fantasy box",
+    "featured": true
   },
   {
     "id": "prod-02",
@@ -23,7 +24,8 @@
     "description": "Kit de inicio con todo lo necesario para empezar a jugar.",
     "edition": "Toolkit 2024",
     "gallery": [],
-    "aiHint": "card toolkit"
+    "aiHint": "card toolkit",
+    "featured": true
   },
   {
     "id": "prod-03",
@@ -36,6 +38,7 @@
     "description": "Caja con 24 sobres de la re-edición de Primer Bloque.",
     "edition": "Leyendas Primer Bloque",
     "gallery": [],
-    "aiHint": "legendary book"
+    "aiHint": "legendary book",
+    "featured": false
   }
 ]

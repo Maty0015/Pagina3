@@ -24,6 +24,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Upload } from 'lucide-react';
 import Image from 'next/image';
 import { useDataStore } from '@/hooks/use-data-store';
+import { Switch } from '@/components/ui/switch';
 
 export default function NewProductPage() {
   const router = useRouter();
@@ -35,6 +36,7 @@ export default function NewProductPage() {
   const [stock, setStock] = useState('');
   const [format, setFormat] = useState('');
   const [description, setDescription] = useState('');
+  const [featured, setFeatured] = useState(false);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageDataUrl, setImageDataUrl] = useState<string>('');
 
@@ -53,6 +55,7 @@ export default function NewProductPage() {
       edition,
       gallery: [],
       aiHint: 'new product',
+      featured,
     };
 
     addProduct(newProduct);
@@ -164,6 +167,10 @@ export default function NewProductPage() {
                     <Image src={imagePreview} alt="Vista previa del producto" fill className="object-cover rounded-md" />
                   </div>
                 )}
+            </div>
+            <div className="flex items-center space-x-2">
+                <Switch id="featured" checked={featured} onCheckedChange={setFeatured} />
+                <Label htmlFor="featured">Destacar en Novedades</Label>
             </div>
             <div className="flex justify-end gap-2">
               <Button

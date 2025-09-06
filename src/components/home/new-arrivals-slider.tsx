@@ -22,11 +22,11 @@ export function NewArrivalsSlider({ items }: NewArrivalsSliderProps) {
         align: 'start',
         loop: true,
       }}
-      className="w-full"
+      className="w-full max-w-6xl mx-auto"
     >
       <CarouselContent>
         {items.map((item) => (
-          <CarouselItem key={item.id} className="md:basis-1/2 lg:basis-1/3">
+          <CarouselItem key={item.id} className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
             <div className="p-1 h-full">
               {item.type === 'single' ? (
                 <SingleCardComponent card={item} />

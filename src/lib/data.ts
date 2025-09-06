@@ -18,6 +18,7 @@ export type Product = {
   edition: string;
   gallery: string[];
   aiHint: string;
+  featured: boolean;
 };
 
 export type SingleCard = {
@@ -31,6 +32,7 @@ export type SingleCard = {
   rarity: 'Real' | 'Ultra Real' | 'Promocional' | 'Vasallo';
   edition: string;
   aiHint: string;
+  featured: boolean;
 };
 
 export type Category = {

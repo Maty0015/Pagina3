@@ -7,11 +7,14 @@ import { ArrowRight } from 'lucide-react';
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from '@/components/ui/card';
 import Image from 'next/image';
 import { useDataStore } from '@/hooks/use-data-store';
+import { Product, SingleCard } from '@/lib/data';
 
 
 export default function Home() {
-  const { categories, newArrivals, news } = useDataStore();
+  const { categories, news, products, cards } = useDataStore();
   
+  const newArrivals = [...products, ...cards].filter(item => item.featured);
+
   if(!categories || !newArrivals) return null;
 
   return (
