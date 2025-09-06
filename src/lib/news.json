@@ -1,0 +1,20 @@
+[
+  {
+    "id": "news-1",
+    "title": "¡Nueva Edición: Kemet!",
+    "date": "2024-07-20T10:00:00Z",
+    "content": "Estamos emocionados de anunciar la llegada de la nueva edición 'Kemet'. ¡Ya disponible en la tienda! No te pierdas las nuevas estrategias y cartas que cambiarán el juego."
+  },
+  {
+    "id": "news-2",
+    "title": "Torneo de Lanzamiento",
+    "date": "2024-07-15T12:30:00Z",
+    "content": "Este sábado tendremos el torneo de lanzamiento de 'Kemet'. Las inscripciones ya están abiertas en la tienda. ¡Premios increíbles para los ganadores!"
+  },
+  {
+    "id": "news-3",
+    "title": "Ofertas de Aniversario",
+    "date": "2024-07-10T09:00:00Z",
+    "content": "¡Celebramos nuestro tercer aniversario! Durante toda esta semana, disfruta de un 15% de descuento en todos los productos sellados y singles seleccionadas."
+  }
+]

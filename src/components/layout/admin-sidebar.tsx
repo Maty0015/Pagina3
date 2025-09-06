@@ -23,6 +23,7 @@ const adminNavLinks = [
   { href: '/admin/products', label: 'Productos', icon: Box },
   { href: '/admin/cards', label: 'Cartas', icon: CreditCard },
   { href: '/admin/categories', label: 'Categorías', icon: Tag },
+  { href: '/admin/news', label: 'Noticias', icon: Newspaper },
   { href: '/admin/profile', label: 'Tienda', icon: Store },
 ];
 

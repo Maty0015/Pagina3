@@ -3,6 +3,7 @@ import profileData from './profile.json';
 import cardsData from './cards.json';
 import productsData from './products.json';
 import categoriesData from './categories.json';
+import newsData from './news.json';
 
 
 export type Product = {
@@ -40,6 +41,13 @@ export type Category = {
   aiHint: string;
 };
 
+export type NewsPost = {
+  id: string;
+  title: string;
+  date: string;
+  content: string;
+};
+
 export type StoreProfile = {
   address: string;
   hours: { days: string; time: string }[];
@@ -72,6 +80,7 @@ export let storeProfile: StoreProfile = loadedProfile;
 export let cards: SingleCard[] = cardsData;
 export let products: Product[] = productsData;
 export let categories: Category[] = categoriesData;
+export let news: NewsPost[] = newsData;
 
 export const allItems = [...products, ...cards];
 export const newArrivals: (Product | SingleCard)[] = [...products.slice(0, 2), ...cards.slice(0, 2)];

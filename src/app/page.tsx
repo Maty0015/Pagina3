@@ -4,19 +4,19 @@ import { NewArrivalsSlider } from '@/components/home/new-arrivals-slider';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { Card, CardHeader } from '@/components/ui/card';
+import { Card, CardHeader, CardContent, CardTitle, CardDescription } from '@/components/ui/card';
 import Image from 'next/image';
 import { useDataStore } from '@/hooks/use-data-store';
 
 
 export default function Home() {
-  const { categories, newArrivals } = useDataStore();
+  const { categories, newArrivals, news } = useDataStore();
   
   if(!categories || !newArrivals) return null;
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <section className="text-center py-16 md:py-24">
+      <section className="text-center py-12 md:py-16">
         <h1 className="font-headline text-4xl md:text-6xl font-bold text-primary tracking-tighter">
           La Ira del Nahuel
         </h1>
@@ -36,14 +36,34 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="py-12">
         <h2 className="font-headline text-3xl font-bold text-center mb-8">
-          Nuevos Arribos
+          Novedades
         </h2>
         <NewArrivalsSlider items={newArrivals} />
       </section>
+      
+      <section className="py-12">
+        <h2 className="font-headline text-3xl font-bold text-center mb-12">
+          Noticias
+        </h2>
+         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {news.slice(0, 3).map((post) => (
+            <Card key={post.id} className="flex flex-col">
+              <CardHeader>
+                <CardTitle>{post.title}</CardTitle>
+                <CardDescription>{new Date(post.date).toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' })}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex-grow">
+                <p className="text-muted-foreground whitespace-pre-wrap">{post.content}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
 
-      <section className="py-16">
+
+      <section className="py-12">
         <h2 className="font-headline text-3xl font-bold text-center mb-12">
           Categorías Destacadas
         </h2>

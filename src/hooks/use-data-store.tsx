@@ -6,10 +6,12 @@ import {
   SingleCard,
   Category,
   StoreProfile,
+  NewsPost,
   products as initialProducts,
   cards as initialCards,
   categories as initialCategories,
   storeProfile as initialStoreProfile,
+  news as initialNews,
 } from "@/lib/data";
 import { Instagram, Youtube, Facebook } from 'lucide-react';
 
@@ -34,6 +36,10 @@ interface DataStore {
   removeCategory: (id: string) => void;
   storeProfile: StoreProfile;
   setStoreProfile: (profile: StoreProfile) => void;
+  news: NewsPost[];
+  setNews: (news: NewsPost[]) => void;
+  addNewsPost: (post: NewsPost) => void;
+  removeNewsPost: (id: string) => void;
   allItems: (Product | SingleCard)[];
   newArrivals: (Product | SingleCard)[];
 }
@@ -94,6 +100,7 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
   const [cards, setCards] = useLocalStorage<SingleCard[]>('cards', initialCards);
   const [categories, setCategories] = useLocalStorage<Category[]>('categories', initialCategories);
   const [storeProfile, setStoreProfile] = useLocalStorage<StoreProfile>('storeProfile', initialStoreProfile);
+  const [news, setNews] = useLocalStorage<NewsPost[]>('news', initialNews);
   const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
@@ -101,7 +108,7 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const addProduct = (product: Product) => {
-    setProducts((prev) => [...prev, product]);
+    setProducts((prev) => [product, ...prev]);
   };
 
   const removeProduct = (id: string) => {
@@ -109,7 +116,7 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
   };
   
   const addCard = (card: SingleCard) => {
-    setCards((prev) => [...prev, card]);
+    setCards((prev) => [card, ...prev]);
   };
 
   const removeCard = (id: string) => {
@@ -117,16 +124,23 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const addCategory = (category: Category) => {
-    setCategories((prev) => [...prev, category]);
+    setCategories((prev) => [category, ...prev]);
   };
 
   const removeCategory = (id: string) => {
     setCategories((prev) => prev.filter((c) => c.id !== id));
   };
+  
+  const addNewsPost = (post: NewsPost) => {
+    setNews((prev) => [post, ...prev]);
+  };
 
+  const removeNewsPost = (id: string) => {
+    setNews((prev) => prev.filter((p) => p.id !== id));
+  };
 
   const allItems = [...products, ...cards];
-  const newArrivals = [...products.slice(-2), ...cards.slice(-4)];
+  const newArrivals = [...products.slice(-2), ...cards.slice(-4)].sort(() => 0.5 - Math.random());
 
   const value = {
     products,
@@ -143,6 +157,10 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
     removeCategory,
     storeProfile,
     setStoreProfile,
+    news,
+    setNews,
+    addNewsPost,
+    removeNewsPost,
     allItems,
     newArrivals,
   };
