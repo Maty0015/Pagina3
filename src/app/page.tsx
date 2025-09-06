@@ -13,7 +13,7 @@ import { Product, SingleCard } from '@/lib/data';
 export default function Home() {
   const { categories, news, products, cards } = useDataStore();
   
-  const newArrivals = [...products, ...cards].filter(item => item.featured);
+  const newArrivals = products.filter(item => item.featured);
 
   if(!categories || !newArrivals) return null;
 

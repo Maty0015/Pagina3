@@ -1,6 +1,6 @@
 'use client';
 
-import type { Product, SingleCard } from '@/lib/data';
+import type { Product } from '@/lib/data';
 import {
   Carousel,
   CarouselContent,
@@ -8,11 +8,10 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import { SingleCard as SingleCardComponent } from '../shared/single-card';
 import { ProductCard } from '../shared/product-card';
 
 interface NewArrivalsSliderProps {
-  items: (Product | SingleCard)[];
+  items: Product[];
 }
 
 export function NewArrivalsSlider({ items }: NewArrivalsSliderProps) {
@@ -28,11 +27,7 @@ export function NewArrivalsSlider({ items }: NewArrivalsSliderProps) {
         {items.map((item) => (
           <CarouselItem key={item.id} className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
             <div className="p-1 h-full">
-              {item.type === 'single' ? (
-                <SingleCardComponent card={item} />
-              ) : (
-                <ProductCard product={item} />
-              )}
+              <ProductCard product={item} />
             </div>
           </CarouselItem>
         ))}
