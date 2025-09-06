@@ -11,6 +11,13 @@ import {
   categories as initialCategories,
   storeProfile as initialStoreProfile,
 } from "@/lib/data";
+import { Instagram, Youtube, Facebook } from 'lucide-react';
+
+const socialIcons = {
+  Instagram,
+  Facebook,
+  Youtube,
+};
 
 interface DataStore {
   products: Product[];
@@ -40,7 +47,16 @@ const useLocalStorage = <T,>(key: string, initialValue: T) => {
     }
     try {
       const item = window.localStorage.getItem(key);
-      return item ? JSON.parse(item) : initialValue;
+      const parsedItem = item ? JSON.parse(item) : initialValue;
+
+      if (key === 'storeProfile' && parsedItem.socialLinks) {
+          parsedItem.socialLinks = parsedItem.socialLinks.map((link: any) => ({
+              ...link,
+              icon: socialIcons[link.icon as keyof typeof socialIcons] || 'div',
+          }));
+      }
+
+      return parsedItem;
     } catch (error) {
       console.log(error);
       return initialValue;
@@ -52,7 +68,17 @@ const useLocalStorage = <T,>(key: string, initialValue: T) => {
       const valueToStore = value instanceof Function ? value(storedValue) : value;
       setStoredValue(valueToStore);
       if (typeof window !== 'undefined') {
-        window.localStorage.setItem(key, JSON.stringify(valueToStore));
+        let storableValue = valueToStore;
+        if(key === 'storeProfile' && (storableValue as any).socialLinks){
+            storableValue = {
+                ...(storableValue as any),
+                socialLinks: (storableValue as any).socialLinks.map((link: any) => ({
+                    ...link,
+                    icon: Object.keys(socialIcons).find(key => socialIcons[key as keyof typeof socialIcons] === link.icon) || 'div',
+                }))
+            }
+        }
+        window.localStorage.setItem(key, JSON.stringify(storableValue));
       }
     } catch (error) {
       console.log(error);

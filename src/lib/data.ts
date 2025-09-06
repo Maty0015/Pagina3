@@ -64,7 +64,7 @@ const loadedProfile: StoreProfile = {
   ...profileData,
   socialLinks: profileData.socialLinks.map(link => ({
     ...link,
-    icon: socialIcons[link.icon as keyof typeof socialIcons],
+    icon: socialIcons[link.icon as keyof typeof socialIcons] || 'div',
   })),
 };
 
