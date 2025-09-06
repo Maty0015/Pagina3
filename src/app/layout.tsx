@@ -4,6 +4,7 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { DataStoreProvider } from '@/hooks/use-data-store';
+import { AuthProvider } from '@/hooks/use-auth';
 
 export const metadata: Metadata = {
   title: 'Nahuel TCG Hub',
@@ -30,14 +31,16 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <DataStoreProvider>
-            <div className="flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-            </div>
-            <Toaster />
-        </DataStoreProvider>
+        <AuthProvider>
+          <DataStoreProvider>
+              <div className="flex min-h-screen flex-col">
+              <Header />
+              <main className="flex-grow">{children}</main>
+              <Footer />
+              </div>
+              <Toaster />
+          </DataStoreProvider>
+        </AuthProvider>
       </body>
     </html>
   );

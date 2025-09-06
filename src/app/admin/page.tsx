@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   Card,
@@ -14,16 +14,25 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/hooks/use-auth';
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const router = useRouter();
   const { toast } = useToast();
+  const { login, isAuthenticated, isLoading } = useAuth();
+
+  useEffect(() => {
+    if (!isLoading && isAuthenticated) {
+      router.push('/admin/dashboard');
+    }
+  }, [isAuthenticated, isLoading, router]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email === 'admin@example.com' && password === 'admin123') {
+    const success = login(email, password);
+    if (success) {
       router.push('/admin/dashboard');
     } else {
       toast({
@@ -33,6 +42,10 @@ export default function AdminLoginPage() {
       });
     }
   };
+  
+  if (isLoading || isAuthenticated) {
+      return <div className="flex h-screen w-full items-center justify-center"><p>Cargando...</p></div>;
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background">
@@ -66,6 +79,7 @@ export default function AdminLoginPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                placeholder='admin123'
               />
             </div>
           </CardContent>

@@ -12,6 +12,8 @@ import {
   Menu,
   ChevronDown,
   Search,
+  LogOut,
+  LayoutDashboard,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -30,6 +32,7 @@ import {
 } from '@/components/ui/sheet';
 import { Logo } from '../logo';
 import { Input } from '../ui/input';
+import { useAuth } from '@/hooks/use-auth';
 
 const navLinks = [
   { href: '/', label: 'Inicio' },
@@ -46,6 +49,7 @@ const filterLinks = [
 export function Header() {
   const [searchTerm, setSearchTerm] = useState('');
   const router = useRouter();
+  const { isAuthenticated, logout } = useAuth();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,6 +64,11 @@ export function Header() {
       router.push(`/search?q=${encodeURIComponent(searchTerm.trim())}`);
       closeSheet();
     }
+  };
+
+  const handleLogout = () => {
+    logout();
+    router.push('/admin');
   };
 
   return (
@@ -196,12 +205,27 @@ export function Header() {
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>Admin</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link href="/admin" className="flex items-center gap-2">
-                  <User className="h-4 w-4" />
-                  <span>Iniciar Sesión</span>
-                </Link>
-              </DropdownMenuItem>
+              {isAuthenticated ? (
+                <>
+                   <DropdownMenuItem asChild>
+                      <Link href="/admin/dashboard" className="flex items-center gap-2">
+                        <LayoutDashboard className="h-4 w-4" />
+                        <span>Dashboard</span>
+                      </Link>
+                   </DropdownMenuItem>
+                   <DropdownMenuItem onClick={handleLogout} className="flex items-center gap-2 cursor-pointer">
+                     <LogOut className="h-4 w-4" />
+                     <span>Cerrar Sesión</span>
+                   </DropdownMenuItem>
+                </>
+              ) : (
+                <DropdownMenuItem asChild>
+                  <Link href="/admin" className="flex items-center gap-2">
+                    <User className="h-4 w-4" />
+                    <span>Iniciar Sesión</span>
+                  </Link>
+                </DropdownMenuItem>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
