@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { storeProfile } from '@/lib/data';
+import { useState, useEffect } from 'react';
+import { useDataStore } from '@/hooks/use-data-store';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -9,7 +9,6 @@ import { Textarea } from '@/components/ui/textarea';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -20,14 +19,26 @@ import Image from 'next/image';
 import { Logo } from '@/components/logo';
 
 export default function AdminProfilePage() {
+  const { storeProfile, setStoreProfile } = useDataStore();
   const { toast } = useToast();
   const router = useRouter();
-  const [address, setAddress] = useState(storeProfile.address);
-  const [hours, setHours] = useState(storeProfile.hours);
-  const [mapImage, setMapImage] = useState(storeProfile.mapImage);
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
+
+  const [address, setAddress] = useState('');
+  const [hours, setHours] = useState<{ days: string; time: string }[]>([]);
+  const [mapImage, setMapImage] = useState('');
+  const [logo, setLogo] = useState('');
+  
+  const [mapImagePreview, setMapImagePreview] = useState<string | null>(null);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (storeProfile) {
+      setAddress(storeProfile.address);
+      setHours(storeProfile.hours);
+      setMapImage(storeProfile.mapImage);
+      setLogo(storeProfile.logo);
+    }
+  }, [storeProfile]);
 
   const handleHourChange = (index: number, field: 'days' | 'time', value: string) => {
     const newHours = [...hours];
@@ -44,13 +55,13 @@ export default function AdminProfilePage() {
     setHours(newHours);
   }
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleMapImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
         const dataUrl = reader.result as string;
-        setImagePreview(dataUrl);
+        setMapImagePreview(dataUrl);
         setMapImage(dataUrl);
       };
       reader.readAsDataURL(file);
@@ -64,8 +75,7 @@ export default function AdminProfilePage() {
       reader.onloadend = () => {
         const dataUrl = reader.result as string;
         setLogoPreview(dataUrl);
-        // Here you would typically upload the logo and save the URL
-        // For this prototype, we just show a preview
+        setLogo(dataUrl);
       };
       reader.readAsDataURL(file);
     }
@@ -73,9 +83,13 @@ export default function AdminProfilePage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    storeProfile.address = address;
-    storeProfile.hours = hours;
-    storeProfile.mapImage = mapImage;
+    setStoreProfile({
+      ...storeProfile,
+      address,
+      hours,
+      mapImage,
+      logo,
+    });
 
     toast({
       title: 'Perfil actualizado',
@@ -102,7 +116,11 @@ export default function AdminProfilePage() {
                 <Label className='text-lg font-medium'>Logo de la Tienda</Label>
                 <Input id="logo-image" type="file" onChange={handleLogoChange} accept="image/*" className='max-w-sm'/>
                 <div className='mt-2'>
-                    {logoPreview ? <Image src={logoPreview} alt="Vista previa del logo" width={150} height={40} className="object-contain h-12 w-auto" /> : <Logo />}
+                    {logoPreview ? (
+                      <Image src={logoPreview} alt="Vista previa del logo" width={150} height={40} className="object-contain h-12 w-auto" />
+                    ) : (
+                      <Logo logoUrl={logo}/>
+                    )}
                 </div>
             </div>
 
@@ -147,10 +165,10 @@ export default function AdminProfilePage() {
             
             <div className="grid gap-2">
               <Label className='text-lg font-medium' htmlFor="map-image">Imagen del Mapa</Label>
-              <Input id="map-image" type="file" onChange={handleImageChange} accept="image/*" className='max-w-sm'/>
-               {(imagePreview || mapImage) && (
+              <Input id="map-image" type="file" onChange={handleMapImageChange} accept="image/*" className='max-w-sm'/>
+               {(mapImagePreview || mapImage) && (
                   <div className="mt-4 relative aspect-video w-full max-w-sm rounded-md overflow-hidden">
-                    <Image src={imagePreview || mapImage} alt="Vista previa del mapa" fill className="object-cover" />
+                    <Image src={mapImagePreview || mapImage} alt="Vista previa del mapa" fill className="object-cover" />
                   </div>
                 )}
             </div>

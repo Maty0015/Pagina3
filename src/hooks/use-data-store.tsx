@@ -5,9 +5,11 @@ import {
   Product,
   SingleCard,
   Category,
+  StoreProfile,
   products as initialProducts,
   cards as initialCards,
   categories as initialCategories,
+  storeProfile as initialStoreProfile,
 } from "@/lib/data";
 
 interface DataStore {
@@ -23,6 +25,8 @@ interface DataStore {
   setCategories: (categories: Category[]) => void;
   addCategory: (category: Category) => void;
   removeCategory: (id: string) => void;
+  storeProfile: StoreProfile;
+  setStoreProfile: (profile: StoreProfile) => void;
   allItems: (Product | SingleCard)[];
   newArrivals: (Product | SingleCard)[];
 }
@@ -63,6 +67,7 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
   const [products, setProducts] = useLocalStorage<Product[]>('products', initialProducts);
   const [cards, setCards] = useLocalStorage<SingleCard[]>('cards', initialCards);
   const [categories, setCategories] = useLocalStorage<Category[]>('categories', initialCategories);
+  const [storeProfile, setStoreProfile] = useLocalStorage<StoreProfile>('storeProfile', initialStoreProfile);
   const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
@@ -110,6 +115,8 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
     setCategories,
     addCategory,
     removeCategory,
+    storeProfile,
+    setStoreProfile,
     allItems,
     newArrivals,
   };

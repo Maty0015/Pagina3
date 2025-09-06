@@ -40,7 +40,7 @@ export type Category = {
   aiHint: string;
 };
 
-type StoreProfile = {
+export type StoreProfile = {
   address: string;
   hours: { days: string; time: string }[];
   socialLinks: {
@@ -50,6 +50,7 @@ type StoreProfile = {
     handle: string;
   }[];
   mapImage: string;
+  logo: string;
 };
 
 const socialIcons = {

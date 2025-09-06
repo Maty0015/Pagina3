@@ -25,5 +25,6 @@
       "handle": "Canal Nahuel TCG"
     }
   ],
-  "mapImage": "https://picsum.photos/800/600"
+  "mapImage": "https://picsum.photos/800/600",
+  "logo": "/logo.png"
 }

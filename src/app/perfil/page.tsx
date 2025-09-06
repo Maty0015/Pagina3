@@ -1,12 +1,18 @@
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Clock, MapPin, Instagram, Youtube, Facebook, Edit } from 'lucide-react';
 import Link from 'next/link';
-import { storeProfile } from '@/lib/data';
 import Image from 'next/image';
+import { useDataStore } from '@/hooks/use-data-store';
 
 
 export default function ProfilePage() {
+  const { storeProfile } = useDataStore();
+  
+  if (!storeProfile) return null;
+
   return (
     <div className="container mx-auto px-4 py-12">
       <header className="text-center mb-12">
