@@ -13,6 +13,10 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Logo } from '../logo';
+import { useAuth } from '@/hooks/use-auth';
+import { Button } from '../ui/button';
+import { useRouter } from 'next/navigation';
+
 
 const adminNavLinks = [
   { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -24,15 +28,22 @@ const adminNavLinks = [
 
 export function AdminSidebar() {
   const pathname = usePathname();
+  const { logout } = useAuth();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    logout();
+    router.push('/admin');
+  };
 
   return (
-    <aside className="w-64 bg-card text-card-foreground border-r hidden md:block">
+    <aside className="w-64 bg-background text-card-foreground border-r hidden md:flex flex-col">
       <div className="p-4 border-b">
         <Logo />
       </div>
-      <nav className="flex flex-col p-4 space-y-2">
+      <nav className="flex flex-col p-4 space-y-2 flex-grow">
         {adminNavLinks.map((link) => {
-          const isActive = pathname === link.href;
+          const isActive = pathname.startsWith(link.href);
           return (
             <Link
               key={link.href}
@@ -48,6 +59,11 @@ export function AdminSidebar() {
           );
         })}
       </nav>
+       <div className="p-4 border-t">
+        <Button variant="outline" className="w-full" onClick={handleLogout}>
+          Cerrar Sesión
+        </Button>
+      </div>
     </aside>
   );
 }

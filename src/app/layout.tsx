@@ -34,9 +34,7 @@ export default function RootLayout({
         <AuthProvider>
           <DataStoreProvider>
               <div className="flex min-h-screen flex-col">
-              <Header />
-              <main className="flex-grow">{children}</main>
-              <Footer />
+                {children}
               </div>
               <Toaster />
           </DataStoreProvider>

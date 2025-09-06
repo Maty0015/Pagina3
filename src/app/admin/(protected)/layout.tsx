@@ -28,9 +28,9 @@ export default function AdminLayout({
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-65px)]">
+    <div className="flex min-h-screen">
       <AdminSidebar />
-      <main className="flex-1 p-4 md:p-8 lg:p-12 bg-background">
+      <main className="flex-1 p-4 md:p-8 lg:p-12 bg-muted/40">
         {children}
       </main>
     </div>

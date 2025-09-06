@@ -43,7 +43,7 @@ export default function AdminLoginPage() {
     }
   };
   
-  if (isLoading || isAuthenticated) {
+  if (isLoading || (!isLoading && isAuthenticated)) {
       return <div className="flex h-screen w-full items-center justify-center"><p>Cargando...</p></div>;
   }
 
