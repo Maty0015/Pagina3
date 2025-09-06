@@ -73,11 +73,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-20 items-center gap-4">
-        <div className="mr-4 hidden md:flex">
-          <Logo />
-        </div>
-
+      <div className="container flex h-20 items-center justify-between gap-4">
         {/* Mobile Menu */}
         <div className="md:hidden">
           <Sheet>
@@ -136,64 +132,67 @@ export function Header() {
           </Sheet>
         </div>
         
-        <div className='md:hidden flex-1'>
+        <div className="flex items-center gap-6">
+            <div className="hidden md:flex">
+              <Logo />
+            </div>
+             {/* Desktop Navigation */}
+            <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
+            {navLinks.map((link) => (
+                <Link
+                key={link.href}
+                href={link.href}
+                className="transition-colors hover:text-primary"
+                >
+                {link.label}
+                </Link>
+            ))}
+                {/* Filter Dropdown */}
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className='p-0'>
+                        Filtro <ChevronDown className="ml-1 h-4 w-4" />
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start">
+                {filterLinks.map((link) => (
+                    <DropdownMenuItem key={link.href} asChild>
+                        <Link href={link.href} className="flex items-center gap-2">
+                            <link.icon className="h-4 w-4" />
+                            <span>{link.label}</span>
+                        </Link>
+                    </DropdownMenuItem>
+                ))}
+                </DropdownMenuContent>
+            </DropdownMenu>
+            </nav>
+        </div>
+        
+        <div className='md:hidden flex-1 flex justify-center'>
             <Logo />
         </div>
-
-        {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="transition-colors hover:text-primary"
-            >
-              {link.label}
-            </Link>
-          ))}
-            {/* Filter Dropdown */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className='p-0'>
-                    Filtro <ChevronDown className="ml-1 h-4 w-4" />
-                </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
-              {filterLinks.map((link) => (
-                 <DropdownMenuItem key={link.href} asChild>
-                    <Link href={link.href} className="flex items-center gap-2">
-                        <link.icon className="h-4 w-4" />
-                        <span>{link.label}</span>
-                    </Link>
-                 </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </nav>
         
-        <div className="hidden md:flex flex-1 items-center justify-center">
-            <div className="w-full max-w-sm">
-              <form onSubmit={handleSearch}>
-                <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input 
-                      placeholder="Buscar cartas, productos..." 
-                      className="pl-9 h-9" 
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                    />
-                </div>
-              </form>
-            </div>
+        <div className="flex-1 hidden md:flex justify-center px-8">
+              <div className="w-full max-w-sm">
+                <form onSubmit={handleSearch}>
+                  <div className="relative">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      <Input 
+                        placeholder="Buscar cartas, productos..." 
+                        className="pl-9 h-9" 
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                      />
+                  </div>
+                </form>
+              </div>
         </div>
 
-        <div className="flex items-center justify-end gap-4 md:gap-2">
-          <Link
-              href="/perfil"
-              className="hidden md:block text-sm font-medium transition-colors hover:text-primary"
-            >
-              Perfil
-          </Link>
+        <div className="flex items-center justify-end gap-2">
+          <Button variant="ghost" asChild className="hidden md:inline-flex">
+              <Link href="/perfil">Perfil</Link>
+          </Button>
+
           {/* Admin Menu */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
