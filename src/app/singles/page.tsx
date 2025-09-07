@@ -35,7 +35,7 @@ export default function SinglesPage() {
     });
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <header className="mb-12 text-center">
         <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary">
           Todas las Singles

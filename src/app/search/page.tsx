@@ -12,7 +12,7 @@ export default function SearchPage() {
 
   if (!query) {
     return (
-      <div className="container mx-auto px-4 py-12 text-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
         <h1 className="text-2xl font-bold">Realiza una búsqueda</h1>
         <p className="text-muted-foreground mt-2">
           Ingresa un término en la barra de búsqueda superior para encontrar productos o cartas.
@@ -29,7 +29,7 @@ export default function SearchPage() {
   const singles = filteredItems.filter((item) => item.type === 'single');
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <header className="mb-12 text-center">
         <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary">
           Resultados de Búsqueda

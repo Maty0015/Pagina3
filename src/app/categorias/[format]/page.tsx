@@ -20,14 +20,14 @@ export default function FormatPage({
     // We will just return null and let it be handled, or show a message.
     // A better approach would be to check this at a higher level or redirect.
     return (
-      <div className="container mx-auto px-4 py-12 text-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
         <h1 className="text-2xl font-bold">Categoría no encontrada</h1>
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <header className="text-center mb-12">
         <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary">
           {category.name}

@@ -33,7 +33,7 @@ export default function CardDetailPage({
   const isAvailable = card.stock > 0;
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
         <div className="flex justify-center items-start">
           <Card className="overflow-hidden w-full max-w-sm sticky top-24">

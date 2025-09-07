@@ -14,7 +14,7 @@ export default function ProfilePage() {
   if (!storeProfile) return null;
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <header className="text-center mb-12">
         <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary">
           Sobre Nuestra Tienda
