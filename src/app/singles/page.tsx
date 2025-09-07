@@ -11,11 +11,8 @@ import {
 } from '@/components/ui/select';
 import { useDataStore } from '@/hooks/use-data-store';
 
-const rarities = ['Ultra Real', 'Real', 'Promocional', 'Vasallo'];
-
 export default function SinglesPage() {
   const [formatFilter, setFormatFilter] = useState('todos');
-  const [rarityFilter, setRarityFilter] = useState('todas');
   const [sortOrder, setSortOrder] = useState('desc');
   const { cards, categories } = useDataStore();
 
@@ -23,9 +20,7 @@ export default function SinglesPage() {
     .filter((card) => {
       const formatMatch =
         formatFilter === 'todos' || card.format === formatFilter;
-      const rarityMatch =
-        rarityFilter === 'todas' || card.rarity === rarityFilter;
-      return formatMatch && rarityMatch;
+      return formatMatch;
     })
     .sort((a, b) => {
       if (sortOrder === 'desc') {
@@ -44,7 +39,7 @@ export default function SinglesPage() {
           Encuentra la carta que necesitas para completar tu mazo.
         </p>
       </header>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 p-4 border rounded-lg bg-card">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8 p-4 border rounded-lg bg-card">
         <div>
           <label className="text-sm font-medium">Formato</label>
           <Select value={formatFilter} onValueChange={setFormatFilter}>
@@ -56,22 +51,6 @@ export default function SinglesPage() {
               {categories.map((cat) => (
                 <SelectItem key={cat.id} value={cat.slug}>
                   {cat.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div>
-          <label className="text-sm font-medium">Rareza</label>
-          <Select value={rarityFilter} onValueChange={setRarityFilter}>
-            <SelectTrigger>
-              <SelectValue placeholder="Filtrar por rareza..." />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="todas">Todas</SelectItem>
-              {rarities.map((rarity) => (
-                <SelectItem key={rarity} value={rarity}>
-                  {rarity}
                 </SelectItem>
               ))}
             </SelectContent>

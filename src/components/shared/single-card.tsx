@@ -40,7 +40,6 @@ export function SingleCard({ card }: SingleCardProps) {
         </h3>
         <div className="flex items-center gap-2 mt-2">
           <Badge variant="secondary">{card.edition}</Badge>
-          <Badge variant={card.rarity === 'Ultra Real' ? 'default' : 'outline'}>{card.rarity}</Badge>
         </div>
       </CardContent>
       <CardFooter className="flex justify-between items-center p-4 pt-0">

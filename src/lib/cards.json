@@ -7,7 +7,6 @@
     "stock": 1,
     "format": "imperio",
     "image": "/signo-amarillo.jpg",
-    "rarity": "Ultra Real",
     "edition": "Bestiario",
     "aiHint": "yellow sign",
     "featured": true
@@ -20,7 +19,6 @@
     "stock": 1,
     "format": "primer-bloque",
     "image": "https://picsum.photos/400/560",
-    "rarity": "Real",
     "edition": "El Reto",
     "aiHint": "fantasy ritual",
     "featured": true
@@ -33,7 +31,6 @@
     "stock": 5,
     "format": "imperio",
     "image": "https://picsum.photos/400/560",
-    "rarity": "Ultra Real",
     "edition": "Águila Imperial",
     "aiHint": "egyptian god",
     "featured": true
@@ -46,7 +43,6 @@
     "stock": 10,
     "format": "imperio",
     "image": "https://picsum.photos/400/560",
-    "rarity": "Real",
     "edition": "Águila Imperial",
     "aiHint": "holy light",
     "featured": false
@@ -59,7 +55,6 @@
     "stock": 2,
     "format": "primer-bloque",
     "image": "https://picsum.photos/400/560",
-    "rarity": "Promocional",
     "edition": "El Reto",
     "aiHint": "fantasy emperor",
     "featured": false
@@ -72,7 +67,6 @@
     "stock": 15,
     "format": "furia",
     "image": "https://picsum.photos/400/560",
-    "rarity": "Vasallo",
     "edition": "Furia",
     "aiHint": "fantasy knight",
     "featured": false

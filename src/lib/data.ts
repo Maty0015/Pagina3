@@ -29,7 +29,6 @@ export type SingleCard = {
   price: number;
   stock: number;
   image: string;
-  rarity: 'Real' | 'Ultra Real' | 'Promocional' | 'Vasallo';
   edition: string;
   aiHint: string;
   featured: boolean;

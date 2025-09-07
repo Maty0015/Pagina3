@@ -76,12 +76,6 @@ export default function CardDetailPage({
                 <Badge variant="secondary" className="text-base px-3 py-1">
                   {card.format}
                 </Badge>
-                <Badge
-                  variant={card.rarity === 'Ultra Real' ? 'default' : 'outline'}
-                  className="text-base px-3 py-1"
-                >
-                  {card.rarity}
-                </Badge>
               </div>
 
               <div className="text-5xl font-bold text-primary">
