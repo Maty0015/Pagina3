@@ -15,13 +15,22 @@ interface NewArrivalsSliderProps {
 }
 
 export function NewArrivalsSlider({ items }: NewArrivalsSliderProps) {
+  if (items.length === 0) {
+    return (
+      <div className="text-center py-16 border-2 border-dashed rounded-lg">
+          <p className="text-muted-foreground text-xl">
+            No hay productos destacados en este momento.
+          </p>
+        </div>
+    )
+  }
   return (
     <Carousel
       opts={{
         align: 'start',
-        loop: true,
+        loop: items.length > 3,
       }}
-      className="w-full max-w-6xl mx-auto"
+      className="w-full"
     >
       <CarouselContent>
         {items.map((item) => (
@@ -32,8 +41,8 @@ export function NewArrivalsSlider({ items }: NewArrivalsSliderProps) {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="hidden sm:flex" />
-      <CarouselNext className="hidden sm:flex" />
+      <CarouselPrevious className="-left-4" />
+      <CarouselNext className="-right-4" />
     </Carousel>
   );
 }

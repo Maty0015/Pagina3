@@ -73,10 +73,74 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-20 items-center justify-between">
-        <div className="flex items-center gap-6">
+      <div className="container flex h-20 items-center">
+        <div className="flex items-center gap-6 md:gap-10">
+          <div className="md:hidden">
+            <Sheet>
+                <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                    <Menu className="h-6 w-6" />
+                    <span className="sr-only">Abrir Menú</span>
+                </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-full max-w-xs">
+                <div className="py-4">
+                    <Logo />
+                </div>
+                <div className="px-4 py-2">
+                    <form
+                    onSubmit={(e) =>
+                        handleSearchMobile(e, () =>
+                        document.dispatchEvent(
+                            new KeyboardEvent('keydown', { key: 'Escape' })
+                        )
+                        )
+                    }
+                    >
+                    <div className="relative">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input
+                        placeholder="Buscar productos..."
+                        className="pl-9"
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        />
+                    </div>
+                    </form>
+                </div>
+                <nav className="flex flex-col gap-4 py-4 px-4">
+                    {navLinks.map((link) => (
+                    <SheetClose asChild key={link.href}>
+                        <Link
+                        href={link.href}
+                        className="text-lg font-medium hover:text-primary"
+                        >
+                        {link.label}
+                        </Link>
+                    </SheetClose>
+                    ))}
+                    <SheetClose asChild>
+                    <Link
+                        href={'/todo'}
+                        className="text-lg font-medium hover:text-primary"
+                    >
+                        Filtro
+                    </Link>
+                    </SheetClose>
+                    <SheetClose asChild>
+                    <Link
+                        href={'/perfil'}
+                        className="text-lg font-medium hover:text-primary"
+                    >
+                        Perfil
+                    </Link>
+                    </SheetClose>
+                </nav>
+                </SheetContent>
+            </Sheet>
+          </div>
           <div className="hidden md:flex">
-            <Logo />
+             <Logo />
           </div>
           <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
             {navLinks.map((link) => (
@@ -111,78 +175,8 @@ export function Header() {
           </nav>
         </div>
 
-        {/* --- MOBILE --- */}
-        <div className="md:hidden flex items-center">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="h-6 w-6" />
-                <span className="sr-only">Abrir Menú</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-full max-w-xs">
-              <div className="py-4">
-                <Logo />
-              </div>
-              <div className="px-4 py-2">
-                <form
-                  onSubmit={(e) =>
-                    handleSearchMobile(e, () =>
-                      document.dispatchEvent(
-                        new KeyboardEvent('keydown', { key: 'Escape' })
-                      )
-                    )
-                  }
-                >
-                  <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      placeholder="Buscar productos..."
-                      className="pl-9"
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                    />
-                  </div>
-                </form>
-              </div>
-              <nav className="flex flex-col gap-4 py-4 px-4">
-                {navLinks.map((link) => (
-                  <SheetClose asChild key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-lg font-medium hover:text-primary"
-                    >
-                      {link.label}
-                    </Link>
-                  </SheetClose>
-                ))}
-                <SheetClose asChild>
-                  <Link
-                    href={'/todo'}
-                    className="text-lg font-medium hover:text-primary"
-                  >
-                    Filtro
-                  </Link>
-                </SheetClose>
-                <SheetClose asChild>
-                  <Link
-                    href={'/perfil'}
-                    className="text-lg font-medium hover:text-primary"
-                  >
-                    Perfil
-                  </Link>
-                </SheetClose>
-              </nav>
-            </SheetContent>
-          </Sheet>
-        </div>
-        <div className="md:hidden flex-1 flex justify-center">
-          <Logo />
-        </div>
-        
-        {/* --- CENTER SECTION (Desktop) --- */}
-        <div className="flex-1 hidden md:flex justify-center px-8">
-          <div className="w-full max-w-sm">
+         <div className="flex-1 flex justify-center px-4 md:px-8">
+          <div className="w-full max-w-md">
             <form onSubmit={handleSearch}>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -196,8 +190,7 @@ export function Header() {
             </form>
           </div>
         </div>
-
-        {/* --- RIGHT SECTION --- */}
+        
         <div className="flex items-center justify-end gap-2">
           <Button variant="ghost" asChild className="hidden md:inline-flex">
             <Link href="/perfil">Perfil</Link>
