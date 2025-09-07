@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button';
 import { CheckCircle, XCircle, ShoppingCart, Edit } from 'lucide-react';
 import Link from 'next/link';
 import { useDataStore } from '@/hooks/use-data-store';
+import { useAuth } from '@/hooks/use-auth';
 
 export default function CardDetailPage({
   params,
@@ -23,6 +24,7 @@ export default function CardDetailPage({
 }) {
   const resolvedParams = use(params);
   const { cards } = useDataStore();
+  const { isAuthenticated } = useAuth();
   const card = cards.find((c) => c.id === resolvedParams.id);
 
   if (!card) {
@@ -94,16 +96,14 @@ export default function CardDetailPage({
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3">
-                <Button size="lg" disabled={!isAvailable}>
-                  <ShoppingCart className="mr-2 h-5 w-5" />
-                  Agregar al Carro
-                </Button>
-                <Button size="lg" variant="outline" asChild>
-                  <Link href="/admin">
-                    <Edit className="mr-2 h-5 w-5" />
-                    Editar Carta
-                  </Link>
-                </Button>
+                 {isAuthenticated && (
+                  <Button size="lg" variant="outline" asChild>
+                    <Link href={`/admin/cards/edit/${card.id}`}>
+                      <Edit className="mr-2 h-5 w-5" />
+                      Editar Carta
+                    </Link>
+                  </Button>
+                )}
               </div>
             </CardContent>
           </Card>
