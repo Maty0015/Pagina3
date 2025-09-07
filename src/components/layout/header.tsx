@@ -74,41 +74,41 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-20 items-center justify-between">
-
-        {/* --- LEFT SECTION --- */}
         <div className="flex items-center gap-6">
-            <div className="hidden md:flex">
-              <Logo />
-            </div>
-             {/* Desktop Navigation */}
-            <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
+          <div className="hidden md:flex">
+            <Logo />
+          </div>
+          <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
             {navLinks.map((link) => (
-                <Link
+              <Link
                 key={link.href}
                 href={link.href}
                 className="transition-colors hover:text-primary"
-                >
+              >
                 {link.label}
-                </Link>
+              </Link>
             ))}
             <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className='p-0'>
-                        Filtro <ChevronDown className="ml-1 h-4 w-4" />
-                    </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start">
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="p-0">
+                  Filtro <ChevronDown className="ml-1 h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start">
                 {filterLinks.map((link) => (
-                    <DropdownMenuItem key={link.href} asChild>
-                        <Link href={link.href} className="flex items-center gap-2">
-                            <link.icon className="h-4 w-4" />
-                            <span>{link.label}</span>
-                        </Link>
-                    </DropdownMenuItem>
+                  <DropdownMenuItem key={link.href} asChild>
+                    <Link
+                      href={link.href}
+                      className="flex items-center gap-2"
+                    >
+                      <link.icon className="h-4 w-4" />
+                      <span>{link.label}</span>
+                    </Link>
+                  </DropdownMenuItem>
                 ))}
-                </DropdownMenuContent>
+              </DropdownMenuContent>
             </DropdownMenu>
-            </nav>
+          </nav>
         </div>
 
         {/* --- MOBILE --- */}
@@ -124,13 +124,21 @@ export function Header() {
               <div className="py-4">
                 <Logo />
               </div>
-               <div className="px-4 py-2">
-                <form onSubmit={(e) => handleSearchMobile(e, () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })))}>
+              <div className="px-4 py-2">
+                <form
+                  onSubmit={(e) =>
+                    handleSearchMobile(e, () =>
+                      document.dispatchEvent(
+                        new KeyboardEvent('keydown', { key: 'Escape' })
+                      )
+                    )
+                  }
+                >
                   <div className="relative">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input 
-                      placeholder="Buscar productos..." 
-                      className="pl-9" 
+                    <Input
+                      placeholder="Buscar productos..."
+                      className="pl-9"
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -148,53 +156,52 @@ export function Header() {
                     </Link>
                   </SheetClose>
                 ))}
-                 <SheetClose asChild>
-                    <Link
-                      href={'/todo'}
-                      className="text-lg font-medium hover:text-primary"
-                    >
-                      Filtro
-                    </Link>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <Link
-                      href={'/perfil'}
-                      className="text-lg font-medium hover:text-primary"
-                    >
-                      Perfil
-                    </Link>
-                  </SheetClose>
+                <SheetClose asChild>
+                  <Link
+                    href={'/todo'}
+                    className="text-lg font-medium hover:text-primary"
+                  >
+                    Filtro
+                  </Link>
+                </SheetClose>
+                <SheetClose asChild>
+                  <Link
+                    href={'/perfil'}
+                    className="text-lg font-medium hover:text-primary"
+                  >
+                    Perfil
+                  </Link>
+                </SheetClose>
               </nav>
             </SheetContent>
           </Sheet>
         </div>
-        <div className='md:hidden flex-1 flex justify-center'>
-            <Logo />
+        <div className="md:hidden flex-1 flex justify-center">
+          <Logo />
         </div>
         
-        {/* --- CENTER SECTION --- */}
+        {/* --- CENTER SECTION (Desktop) --- */}
         <div className="flex-1 hidden md:flex justify-center px-8">
-              <div className="w-full max-w-sm">
-                <form onSubmit={handleSearch}>
-                  <div className="relative">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input 
-                        placeholder="Buscar cartas, productos..." 
-                        className="pl-9 h-9" 
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                      />
-                  </div>
-                </form>
+          <div className="w-full max-w-sm">
+            <form onSubmit={handleSearch}>
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  placeholder="Buscar cartas, productos..."
+                  className="pl-9 h-9"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
               </div>
+            </form>
+          </div>
         </div>
 
         {/* --- RIGHT SECTION --- */}
         <div className="flex items-center justify-end gap-2">
           <Button variant="ghost" asChild className="hidden md:inline-flex">
-              <Link href="/perfil">Perfil</Link>
+            <Link href="/perfil">Perfil</Link>
           </Button>
-
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon">
@@ -207,16 +214,22 @@ export function Header() {
               <DropdownMenuSeparator />
               {isAuthenticated ? (
                 <>
-                   <DropdownMenuItem asChild>
-                      <Link href="/admin/dashboard" className="flex items-center gap-2">
-                        <LayoutDashboard className="h-4 w-4" />
-                        <span>Dashboard</span>
-                      </Link>
-                   </DropdownMenuItem>
-                   <DropdownMenuItem onClick={handleLogout} className="flex items-center gap-2 cursor-pointer">
-                     <LogOut className="h-4 w-4" />
-                     <span>Cerrar Sesión</span>
-                   </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link
+                      href="/admin/dashboard"
+                      className="flex items-center gap-2"
+                    >
+                      <LayoutDashboard className="h-4 w-4" />
+                      <span>Dashboard</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={handleLogout}
+                    className="flex items-center gap-2 cursor-pointer"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span>Cerrar Sesión</span>
+                  </DropdownMenuItem>
                 </>
               ) : (
                 <DropdownMenuItem asChild>
