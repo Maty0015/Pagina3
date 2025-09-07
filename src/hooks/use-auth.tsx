@@ -32,7 +32,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const login = (email: string, pass: string) => {
     // Simple hardcoded credentials for prototype
-    if (email === 'admin@example.com' && pass === 'admin123') {
+    const adminUser1 = email === 'admin@example.com' && pass === 'admin123';
+    const adminUser2 = email === 'lairadelnahuelconcepcion994@gmail.com' && pass === 'Br0n00@567';
+
+    if (adminUser1 || adminUser2) {
       localStorage.setItem('isAuthenticated', 'true');
       setIsAuthenticated(true);
       return true;
