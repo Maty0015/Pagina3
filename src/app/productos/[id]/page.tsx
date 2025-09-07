@@ -1,7 +1,7 @@
 'use client';
 
 import { use } from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import {
   Card,
@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { CheckCircle, XCircle, ShoppingCart, Edit } from 'lucide-react';
+import { CheckCircle, XCircle, ShoppingCart, Edit, User } from 'lucide-react';
 import Link from 'next/link';
 import { useDataStore } from '@/hooks/use-data-store';
 import { useAuth } from '@/hooks/use-auth';
@@ -23,6 +23,7 @@ export default function ProductDetailPage({
   params: { id: string };
 }) {
   const resolvedParams = use(params);
+  const router = useRouter();
   const { products } = useDataStore();
   const { isAuthenticated } = useAuth();
   const product = products.find((p) => p.id === resolvedParams.id);
@@ -30,6 +31,14 @@ export default function ProductDetailPage({
   if (!product) {
     // We need to wait for the store to be hydrated
     return null;
+  }
+  
+  const handleEditClick = () => {
+    if (isAuthenticated) {
+        router.push(`/admin/products/edit/${product.id}`);
+    } else {
+        router.push(`/admin?redirect=/admin/products/edit/${product.id}`);
+    }
   }
 
   const isAvailable = product.stock > 0;
@@ -92,14 +101,19 @@ export default function ProductDetailPage({
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3">
-                 {isAuthenticated && (
-                  <Button size="lg" variant="outline" asChild>
-                    <Link href={`/admin/products/edit/${product.id}`}>
-                      <Edit className="mr-2 h-5 w-5" />
-                      Editar Producto
-                    </Link>
-                  </Button>
-                )}
+                 <Button size="lg" variant="outline" onClick={handleEditClick}>
+                    {isAuthenticated ? (
+                        <>
+                            <Edit className="mr-2 h-5 w-5" />
+                            Editar Producto
+                        </>
+                    ) : (
+                        <>
+                            <User className="mr-2 h-5 w-5" />
+                            Login para Editar
+                        </>
+                    )}
+                </Button>
               </div>
             </CardContent>
           </Card>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Card,
   CardContent,
@@ -20,20 +20,23 @@ export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const redirectUrl = searchParams.get('redirect');
+
   const { toast } = useToast();
   const { login, isAuthenticated, isLoading } = useAuth();
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
-      router.push('/admin/dashboard');
+      router.push(redirectUrl || '/admin/dashboard');
     }
-  }, [isAuthenticated, isLoading, router]);
+  }, [isAuthenticated, isLoading, router, redirectUrl]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     const success = login(email, password);
     if (success) {
-      router.push('/admin/dashboard');
+      router.push(redirectUrl || '/admin/dashboard');
     } else {
       toast({
         title: 'Error de inicio de sesión',
