@@ -1,6 +1,5 @@
 'use client';
 
-import { use } from 'react';
 import { SingleCard } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import {
@@ -92,9 +91,11 @@ export default function AdminCardsPage() {
                   <TableCell>${card.price.toLocaleString('es-CL')}</TableCell>
                   <TableCell>{card.stock}</TableCell>
                   <TableCell className="text-right">
-                    <Button variant="ghost" size="icon" disabled>
-                      <Edit className="h-4 w-4" />
-                      <span className="sr-only">Editar</span>
+                    <Button variant="ghost" size="icon" asChild>
+                      <Link href={`/admin/cards/edit/${card.id}`}>
+                        <Edit className="h-4 w-4" />
+                        <span className="sr-only">Editar</span>
+                      </Link>
                     </Button>
                     <Button
                       variant="ghost"

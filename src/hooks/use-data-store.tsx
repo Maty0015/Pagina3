@@ -25,14 +25,17 @@ interface DataStore {
   products: Product[];
   setProducts: (products: Product[]) => void;
   addProduct: (product: Product) => void;
+  updateProduct: (product: Product) => void;
   removeProduct: (id: string) => void;
   cards: SingleCard[];
   setCards: (cards: SingleCard[]) => void;
   addCard: (card: SingleCard) => void;
+  updateCard: (card: SingleCard) => void;
   removeCard: (id: string) => void;
   categories: Category[];
   setCategories: (categories: Category[]) => void;
   addCategory: (category: Category) => void;
+  updateCategory: (category: Category) => void;
   removeCategory: (id: string) => void;
   storeProfile: StoreProfile;
   setStoreProfile: (profile: StoreProfile) => void;
@@ -110,6 +113,10 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
   const addProduct = (product: Product) => {
     setProducts((prev) => [product, ...prev]);
   };
+  
+  const updateProduct = (updatedProduct: Product) => {
+    setProducts((prev) => prev.map((p) => (p.id === updatedProduct.id ? updatedProduct : p)));
+  };
 
   const removeProduct = (id: string) => {
     setProducts((prev) => prev.filter((p) => p.id !== id));
@@ -119,12 +126,20 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
     setCards((prev) => [card, ...prev]);
   };
 
+  const updateCard = (updatedCard: SingleCard) => {
+    setCards((prev) => prev.map((c) => (c.id === updatedCard.id ? updatedCard : c)));
+  };
+
   const removeCard = (id: string) => {
     setCards((prev) => prev.filter((c) => c.id !== id));
   };
 
   const addCategory = (category: Category) => {
     setCategories((prev) => [category, ...prev]);
+  };
+  
+  const updateCategory = (updatedCategory: Category) => {
+    setCategories((prev) => prev.map((c) => (c.id === updatedCategory.id ? updatedCategory : c)));
   };
 
   const removeCategory = (id: string) => {
@@ -146,14 +161,17 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
     products,
     setProducts,
     addProduct,
+    updateProduct,
     removeProduct,
     cards,
     setCards,
     addCard,
+    updateCard,
     removeCard,
     categories,
     setCategories,
     addCategory,
+    updateCategory,
     removeCategory,
     storeProfile,
     setStoreProfile,

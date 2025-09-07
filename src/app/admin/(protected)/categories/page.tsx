@@ -24,6 +24,7 @@ import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { Label } from '@/components/ui/label';
 import { useDataStore } from '@/hooks/use-data-store';
+import Link from 'next/link';
 
 
 export default function AdminCategoriesPage() {
@@ -145,9 +146,11 @@ export default function AdminCategoriesPage() {
                     {category.slug}
                   </TableCell>
                   <TableCell className="text-right">
-                    <Button variant="ghost" size="icon" disabled>
-                      <Edit className="h-4 w-4" />
-                      <span className="sr-only">Editar</span>
+                    <Button variant="ghost" size="icon" asChild>
+                      <Link href={`/admin/categories/edit/${category.id}`}>
+                        <Edit className="h-4 w-4" />
+                        <span className="sr-only">Editar</span>
+                      </Link>
                     </Button>
                     <Button
                       variant="ghost"
