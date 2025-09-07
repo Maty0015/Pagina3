@@ -19,7 +19,7 @@ export default function Home() {
 
   return (
     <div>
-      <section className="text-center py-16 md:py-24">
+      <section className="text-center py-12 md:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="font-headline text-4xl md:text-6xl font-bold text-primary tracking-tighter">
             La Ira del Nahuel
@@ -41,7 +41,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-12 bg-muted/20">
+      <section className="py-8 bg-muted/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-headline text-3xl font-bold text-center mb-8">
             Novedades
@@ -50,9 +50,9 @@ export default function Home() {
         </div>
       </section>
       
-      <section className="py-16">
+      <section className="py-12">
          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-headline text-3xl font-bold text-center mb-12">
+          <h2 className="font-headline text-3xl font-bold text-center mb-8">
             Noticias
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -82,9 +82,9 @@ export default function Home() {
       </section>
 
 
-      <section className="py-16 bg-muted/20">
+      <section className="py-12 bg-muted/20">
          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-headline text-3xl font-bold text-center mb-12">
+            <h2 className="font-headline text-3xl font-bold text-center mb-8">
               Categorías Destacadas
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
