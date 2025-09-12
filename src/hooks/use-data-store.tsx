@@ -101,7 +101,7 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
               ...link,
               icon: socialIcons[link.icon as keyof typeof socialIcons] || 'div',
             })),
-            mapImage: initialStoreProfile.mapImage, // Using fallback image as it's not in DB
+            mapImage: storeProfileData.mapImage,
           };
           setStoreProfile(profileWithIcons);
         }
@@ -118,7 +118,8 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
   }, [toast]);
 
   const addProduct = async (product: Omit<Product, 'id' | 'gallery'>) => {
-    const { data, error } = await supabase.from('products').insert([product]).select();
+    const { edition, ...restOfProduct } = product; // Exclude edition
+    const { data, error } = await supabase.from('products').insert([restOfProduct]).select();
     if (error) {
       toast({ title: 'Error al agregar producto', description: error.message, variant: 'destructive'});
     }
@@ -128,7 +129,7 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
   };
   
   const updateProduct = async (updatedProduct: Product) => {
-    const { id, ...productToUpdate } = updatedProduct;
+    const { id, edition, ...productToUpdate } = updatedProduct; // Exclude edition
     const { data, error } = await supabase.from('products').update(productToUpdate).eq('id', id).select();
      if (error) {
       toast({ title: 'Error al actualizar producto', description: error.message, variant: 'destructive'});
@@ -228,13 +229,15 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
   
   const updateStoreProfile = async (profile: Partial<StoreProfile>) => {
     // Prepare the object for Supabase, ensuring it matches the table schema.
+    const { mapImage, ...restOfProfile } = profile;
     const profileToUpdate = {
-        logo: profile.logo,
-        address: profile.address,
-        hours_weekdays: profile.hours?.find(h => h.days === 'Lunes a Viernes')?.time,
-        hours_saturdays: profile.hours?.find(h => h.days === 'Sábado')?.time,
+        logo: restOfProfile.logo,
+        address: restOfProfile.address,
+        mapImage: mapImage,
+        hours_weekdays: restOfProfile.hours?.find(h => h.days === 'Lunes a Viernes')?.time,
+        hours_saturdays: restOfProfile.hours?.find(h => h.days === 'Sábado')?.time,
         // The 'icon' component cannot be saved to JSON, so we get its name.
-        socialLinks: profile.socialLinks?.map(l => ({name: l.name, url: l.url, handle: l.handle, icon: l.icon.displayName || Object.keys(socialIcons).find(key => socialIcons[key as keyof typeof socialIcons] === l.icon)}))
+        socialLinks: restOfProfile.socialLinks?.map(l => ({name: l.name, url: l.url, handle: l.handle, icon: Object.keys(socialIcons).find(key => socialIcons[key as keyof typeof socialIcons] === l.icon)}))
     };
 
     // Update the single row in store_info where id = 1
@@ -259,7 +262,7 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
               ...link,
               icon: socialIcons[link.icon as keyof typeof socialIcons] || 'div',
             })),
-            mapImage: storeProfile.mapImage, // Keep existing map image as it's not in DB
+            mapImage: data.mapImage,
           };
         setStoreProfile(newProfileWithIcons);
     }
@@ -308,3 +311,5 @@ export const useDataStore = () => {
   }
   return context;
 };
+
+    
