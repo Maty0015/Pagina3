@@ -48,13 +48,12 @@ export default function AdminNewsPage() {
 
   const handleAddPost = () => {
     if (newTitle.trim() && newContent.trim()) {
-      const newPost: NewsPost = {
-        id: `news-${Date.now()}`,
+      const newPost: Omit<NewsPost, 'id'> = {
         title: newTitle,
         content: newContent,
         date: new Date().toISOString(),
         image: imageDataUrl || `https://picsum.photos/600/400?random=${Date.now()}`,
-        aiHint: 'news post',
+        dataAiHint: 'news post',
       };
       addNewsPost(newPost);
       setNewTitle('');

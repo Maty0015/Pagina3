@@ -50,12 +50,11 @@ export default function AdminCategoriesPage() {
 
   const handleAddCategory = () => {
     if (newCategoryName.trim() && newCategorySlug.trim()) {
-      const newCategory: Category = {
-        id: `cat-${Date.now()}`,
+      const newCategory: Omit<Category, 'id'> = {
         name: newCategoryName,
         slug: newCategorySlug,
         image: imageDataUrl || `https://picsum.photos/500/300?random=${Date.now()}`,
-        aiHint: 'new category',
+        dataAiHint: 'new category',
       };
       addCategory(newCategory);
       setNewCategoryName('');

@@ -13,7 +13,7 @@ import { Product, SingleCard } from '@/lib/data';
 export default function Home() {
   const { categories, news, products, cards } = useDataStore();
   
-  const newArrivals = products.filter(item => item.featured);
+  const newArrivals = [...products, ...cards].filter(item => item.featured);
 
   if(!categories || !newArrivals) return null;
 
@@ -66,7 +66,7 @@ export default function Home() {
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover"
-                      data-ai-hint={post.aiHint}
+                      data-ai-hint={post.dataAiHint}
                       />
                   </div>
                 </CardHeader>
@@ -103,7 +103,7 @@ export default function Home() {
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                           className="object-cover transition-transform duration-300 group-hover:scale-105"
-                          data-ai-hint={category.aiHint}
+                          data-ai-hint={category.dataAiHint}
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                       </div>

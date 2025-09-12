@@ -56,7 +56,7 @@ export default function ProductDetailPage({
                 priority
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-contain"
-                data-ai-hint={product.aiHint}
+                data-ai-hint={product.dataAiHint}
               />
             </div>
           </Card>

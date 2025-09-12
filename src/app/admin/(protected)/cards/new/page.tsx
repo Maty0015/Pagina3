@@ -50,7 +50,7 @@ export default function NewCardPage() {
       stock: Number(stock),
       image: imageDataUrl || 'https://picsum.photos/400/560?random=' + Date.now(),
       edition,
-      aiHint: 'new card',
+      dataAiHint: 'new card',
       featured,
     };
 

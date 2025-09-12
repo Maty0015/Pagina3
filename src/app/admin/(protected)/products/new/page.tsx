@@ -53,7 +53,7 @@ export default function NewProductPage() {
       image: imageDataUrl || 'https://picsum.photos/600/400?random=' + Date.now(),
       description,
       edition,
-      aiHint: 'new product',
+      dataAiHint: 'new product',
       featured,
     };
 

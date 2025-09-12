@@ -18,7 +18,7 @@ export type Product = {
   description: string;
   edition: string;
   gallery: string[];
-  aiHint: string;
+  dataAiHint: string;
   featured: boolean;
 };
 
@@ -31,7 +31,7 @@ export type SingleCard = {
   stock: number;
   image: string;
   edition: string;
-  aiHint: string;
+  dataAiHint: string;
   featured: boolean;
 };
 
@@ -40,7 +40,7 @@ export type Category = {
   name:string;
   image: string;
   slug: string;
-  aiHint: string;
+  dataAiHint: string;
 };
 
 export type NewsPost = {
@@ -49,7 +49,7 @@ export type NewsPost = {
   date: string;
   content: string;
   image: string;
-  aiHint: string;
+  dataAiHint: string;
 };
 
 export type StoreProfile = {

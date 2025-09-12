@@ -29,7 +29,7 @@ export function ProductCard({ product }: ProductCardProps) {
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-cover"
-              data-ai-hint={product.aiHint}
+              data-ai-hint={product.dataAiHint}
             />
           </div>
         </Link>
