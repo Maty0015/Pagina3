@@ -229,7 +229,7 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
         socialLinks: profile.socialLinks?.map(l => ({name: l.name, url: l.url, handle: l.handle, icon: l.icon.displayName})),
     }
 
-    const { data, error } = await supabase.from('store_info').update(profileToUpdate).eq('logo', storeProfile.logo).select();
+    const { data, error } = await supabase.from('store_info').update(profileToUpdate).eq('id', 1).select();
 
     if (error) {
       toast({ title: 'Error al actualizar el perfil', description: error.message, variant: 'destructive'});
