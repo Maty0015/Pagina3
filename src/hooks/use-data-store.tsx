@@ -64,11 +64,11 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
     const fetchData = async () => {
       try {
         const [
-          { data: productsData },
-          { data: cardsData },
-          { data: formatsData },
-          { data: newsData },
-          { data: storeProfileData },
+          { data: productsData, error: productsError },
+          { data: cardsData, error: cardsError },
+          { data: formatsData, error: formatsError },
+          { data: newsData, error: newsError },
+          { data: storeProfileData, error: storeProfileError },
         ] = await Promise.all([
           supabase.from('products').select('*').order('name', { ascending: true }),
           supabase.from('cards').select('*').order('name', { ascending: true }),
@@ -76,6 +76,12 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
           supabase.from('news').select('*').order('date', { ascending: false }),
           supabase.from('store_info').select('*').single(),
         ]);
+        
+        if (productsError) throw productsError;
+        if (cardsError) throw cardsError;
+        if (formatsError) throw formatsError;
+        if (newsError) throw newsError;
+        if (storeProfileError) throw storeProfileError;
         
         setProducts((productsData as Product[]) || []);
         setCards((cardsData as SingleCard[]) || []);
@@ -95,21 +101,21 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
               ...link,
               icon: socialIcons[link.icon as keyof typeof socialIcons] || 'div',
             })),
-            mapImage: storeProfile.mapImage, // Mantener la imagen del mapa por defecto por ahora
+            mapImage: initialStoreProfile.mapImage, // Using fallback image as it's not in DB
           };
           setStoreProfile(profileWithIcons);
         }
         
-      } catch (error) {
+      } catch (error: any) {
         console.error("Error fetching data from Supabase:", error);
-        toast({ title: 'Error de Conexión', description: 'No se pudieron cargar los datos desde la base de datos.', variant: 'destructive' });
+        toast({ title: 'Error de Conexión', description: `No se pudieron cargar los datos: ${error.message}`, variant: 'destructive' });
       } finally {
         setIsHydrated(true);
       }
     };
     
     fetchData();
-  }, [toast, storeProfile.mapImage]);
+  }, [toast]);
 
   const addProduct = async (product: Omit<Product, 'id' | 'gallery'>) => {
     const { data, error } = await supabase.from('products').insert([product]).select();
@@ -207,7 +213,7 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
       toast({ title: 'Error al agregar noticia', description: error.message, variant: 'destructive'});
     }
     if (data) {
-      setNews(prev => [...prev, ...data as NewsPost[]]);
+      setNews(prev => [data[0] as NewsPost, ...prev]);
     }
   };
 
@@ -221,39 +227,41 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
   };
   
   const updateStoreProfile = async (profile: Partial<StoreProfile>) => {
+    // Prepare the object for Supabase, ensuring it matches the table schema.
     const profileToUpdate = {
         logo: profile.logo,
         address: profile.address,
         hours_weekdays: profile.hours?.find(h => h.days === 'Lunes a Viernes')?.time,
         hours_saturdays: profile.hours?.find(h => h.days === 'Sábado')?.time,
-        socialLinks: profile.socialLinks?.map(l => ({name: l.name, url: l.url, handle: l.handle, icon: l.icon.displayName})),
-    }
+        // The 'icon' component cannot be saved to JSON, so we get its name.
+        socialLinks: profile.socialLinks?.map(l => ({name: l.name, url: l.url, handle: l.handle, icon: l.icon.displayName || Object.keys(socialIcons).find(key => socialIcons[key as keyof typeof socialIcons] === l.icon)}))
+    };
 
-    const { data, error } = await supabase.from('store_info').update(profileToUpdate).eq('id', 1).select();
+    // Update the single row in store_info where id = 1
+    const { data, error } = await supabase.from('store_info').update(profileToUpdate).eq('id', 1).select().single();
 
     if (error) {
       toast({ title: 'Error al actualizar el perfil', description: error.message, variant: 'destructive'});
+      return;
     }
+    
     if (data) {
-        // We need to refetch to get the data in the correct format.
-        const { data: storeProfileData } = await supabase.from('store_info').select('*').single();
-        if(storeProfileData){
-            const newProfileWithIcons: StoreProfile = {
-                address: storeProfileData.address,
-                logo: storeProfileData.logo,
-                hours: [
-                    { days: 'Lunes a Viernes', time: storeProfileData.hours_weekdays },
-                    { days: 'Sábado', time: storeProfileData.hours_saturdays },
-                    { days: 'Domingo', time: 'Cerrado' }
-                ],
-                socialLinks: (storeProfileData.socialLinks as any[]).map((link: any) => ({
-                  ...link,
-                  icon: socialIcons[link.icon as keyof typeof socialIcons] || 'div',
-                })),
-                mapImage: profile.mapImage || storeProfile.mapImage, // Keep existing or update
-              };
-            setStoreProfile(newProfileWithIcons);
-        }
+        // After successful update, update the local state.
+        const newProfileWithIcons: StoreProfile = {
+            address: data.address,
+            logo: data.logo,
+            hours: [
+                { days: 'Lunes a Viernes', time: data.hours_weekdays },
+                { days: 'Sábado', time: data.hours_saturdays },
+                { days: 'Domingo', time: 'Cerrado' }
+            ],
+            socialLinks: (data.socialLinks as any[]).map((link: any) => ({
+              ...link,
+              icon: socialIcons[link.icon as keyof typeof socialIcons] || 'div',
+            })),
+            mapImage: storeProfile.mapImage, // Keep existing map image as it's not in DB
+          };
+        setStoreProfile(newProfileWithIcons);
     }
   };
 

@@ -25,17 +25,14 @@ export default function AdminProfilePage() {
 
   const [address, setAddress] = useState('');
   const [hours, setHours] = useState<{ days: string; time: string }[]>([]);
-  const [mapImage, setMapImage] = useState('');
   const [logo, setLogo] = useState('');
   
-  const [mapImagePreview, setMapImagePreview] = useState<string | null>(null);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
 
   useEffect(() => {
     if (storeProfile) {
       setAddress(storeProfile.address);
       setHours(storeProfile.hours);
-      setMapImage(storeProfile.mapImage);
       setLogo(storeProfile.logo);
     }
   }, [storeProfile]);
@@ -54,19 +51,6 @@ export default function AdminProfilePage() {
     const newHours = hours.filter((_, i) => i !== index);
     setHours(newHours);
   }
-
-  const handleMapImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        const dataUrl = reader.result as string;
-        setMapImagePreview(dataUrl);
-        setMapImage(dataUrl);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
   
   const handleLogoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -87,7 +71,6 @@ export default function AdminProfilePage() {
       ...storeProfile,
       address,
       hours,
-      mapImage,
       logo,
     });
 
@@ -161,16 +144,6 @@ export default function AdminProfilePage() {
                     <PlusCircle className="mr-2 h-4 w-4" />
                     Agregar Horario
                 </Button>
-            </div>
-            
-            <div className="grid gap-2">
-              <Label className='text-lg font-medium' htmlFor="map-image">Imagen del Mapa</Label>
-              <Input id="map-image" type="file" onChange={handleMapImageChange} accept="image/*" className='max-w-sm'/>
-               {(mapImagePreview || mapImage) && (
-                  <div className="mt-4 relative aspect-video w-full max-w-sm rounded-md overflow-hidden">
-                    <Image src={mapImagePreview || mapImage} alt="Vista previa del mapa" fill className="object-cover" />
-                  </div>
-                )}
             </div>
 
             <div className="flex justify-start gap-2">
