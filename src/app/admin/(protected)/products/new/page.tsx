@@ -25,6 +25,7 @@ import { Upload } from 'lucide-react';
 import Image from 'next/image';
 import { useDataStore } from '@/hooks/use-data-store';
 import { Switch } from '@/components/ui/switch';
+import type { Product } from '@/lib/data';
 
 export default function NewProductPage() {
   const router = useRouter();
@@ -41,28 +42,26 @@ export default function NewProductPage() {
   const [imageDataUrl, setImageDataUrl] = useState<string>('');
 
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const newProduct = {
-      id: `prod-${Date.now()}`,
+    const newProduct: Omit<Product, 'id' | 'gallery'> = {
       name,
-      type: 'product' as const,
+      type: 'product',
       format,
       price: Number(price),
       stock: Number(stock),
       image: imageDataUrl || 'https://picsum.photos/600/400?random=' + Date.now(),
       description,
       edition,
-      gallery: [],
       aiHint: 'new product',
       featured,
     };
 
-    addProduct(newProduct);
+    await addProduct(newProduct);
 
     toast({
       title: 'Producto creado',
-      description: `El producto "${name}" ha sido agregado.`,
+      description: `El producto "${name}" ha sido agregado a la base de datos.`,
     });
     router.push('/admin/products');
   };

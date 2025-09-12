@@ -1,4 +1,5 @@
 import { Instagram, Youtube, Facebook } from 'lucide-react';
+// Data is now fetched from Supabase, so local JSON files are just for initial structure reference.
 import profileData from './profile.json';
 import cardsData from './cards.json';
 import productsData from './products.json';
@@ -79,11 +80,12 @@ const loadedProfile: StoreProfile = {
   })),
 };
 
+// These are now just fallback initial values
 export let storeProfile: StoreProfile = loadedProfile;
-export let cards: SingleCard[] = cardsData;
-export let products: Product[] = productsData;
-export let categories: Category[] = categoriesData;
-export let news: NewsPost[] = newsData;
+export let cards: SingleCard[] = [];
+export let products: Product[] = [];
+export let categories: Category[] = [];
+export let news: NewsPost[] = [];
 
 export const allItems = [...products, ...cards];
 export const newArrivals: (Product | SingleCard)[] = [...products.slice(0, 2), ...cards.slice(0, 2)];
