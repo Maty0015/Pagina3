@@ -65,7 +65,7 @@ export default function EditProductPage() {
     e.preventDefault();
     if (!product) return;
     
-    const updatedProduct = {
+    const updatedProduct: Product = {
       ...product,
       name,
       format,

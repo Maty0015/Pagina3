@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Clock, MapPin, Instagram, Youtube, Facebook, Edit } from 'lucide-react';
+import { Clock, MapPin, Edit } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useDataStore } from '@/hooks/use-data-store';
@@ -36,15 +36,17 @@ export default function ProfilePage() {
             <p className="text-lg whitespace-pre-wrap">
               {storeProfile.address}
             </p>
-            <div className="mt-4 rounded-lg overflow-hidden h-64 bg-muted flex items-center justify-center relative">
-              <Image 
-                src={storeProfile.mapImage}
-                alt="Mapa de la tienda"
-                fill
-                className="object-cover"
-                data-ai-hint="store map"
-              />
-            </div>
+            {storeProfile.mapImage && (
+              <div className="mt-4 rounded-lg overflow-hidden h-64 bg-muted flex items-center justify-center relative">
+                <Image 
+                  src={storeProfile.mapImage}
+                  alt="Mapa de la tienda"
+                  fill
+                  className="object-cover"
+                  data-ai-hint="store map"
+                />
+              </div>
+            )}
           </CardContent>
         </Card>
 

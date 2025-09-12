@@ -26,7 +26,7 @@ const socialIcons = {
 interface DataStore {
   products: Product[];
   setProducts: (products: Product[]) => void;
-  addProduct: (product: Omit<Product, 'id'>) => Promise<void>;
+  addProduct: (product: Omit<Product, 'id' | 'gallery'>) => Promise<void>;
   updateProduct: (product: Product) => Promise<void>;
   removeProduct: (id: string) => Promise<void>;
   cards: SingleCard[];
@@ -53,11 +53,12 @@ const DataStoreContext = createContext<DataStore | undefined>(undefined);
 
 export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
   const { toast } = useToast();
-  const [products, setProducts] = useState<Product[]>([]);
-  const [cards, setCards] = useState<SingleCard[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
+  // Initialize with local data to prevent empty states on load
+  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [cards, setCards] = useState<SingleCard[]>(initialCards);
+  const [categories, setCategories] = useState<Category[]>(initialCategories);
   const [storeProfile, setStoreProfile] = useState<StoreProfile>(initialStoreProfile);
-  const [news, setNews] = useState<NewsPost[]>([]);
+  const [news, setNews] = useState<NewsPost[]>(initialNews);
   const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
@@ -74,7 +75,7 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
           supabase.from('cards').select('*').order('name', { ascending: true }),
           supabase.from('formats').select('*').order('name', { ascending: true }),
           supabase.from('news').select('*').order('date', { ascending: false }),
-          supabase.from('store_info').select('*'),
+          supabase.from('store_info').select('*'), // Removed .single()
         ]);
         
         if (productsError) throw productsError;
@@ -83,10 +84,11 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
         if (newsError) throw newsError;
         if (storeProfileError) throw storeProfileError;
         
-        setProducts((productsData as Product[]) || []);
-        setCards((cardsData as SingleCard[]) || []);
-        setCategories((formatsData as Category[]) || []);
-        setNews((newsData as NewsPost[]) || []);
+        // If data is fetched, replace the initial local data
+        if (productsData) setProducts(productsData as Product[]);
+        if (cardsData) setCards(cardsData as SingleCard[]);
+        if (formatsData) setCategories(formatsData as Category[]);
+        if (newsData) setNews(newsData as NewsPost[]);
 
         if (storeProfileData && storeProfileData.length > 0) {
           const profileFromDb = storeProfileData[0];
@@ -102,7 +104,7 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
               ...link,
               icon: socialIcons[link.icon as keyof typeof socialIcons] || 'div',
             })),
-            mapImage: profileFromDb.mapImage,
+            mapImage: profileFromDb.mapImage || '',
           };
           setStoreProfile(profileWithIcons);
         }
@@ -118,7 +120,7 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
     fetchData();
   }, [toast]);
 
-  const addProduct = async (product: Omit<Product, 'id'>) => {
+  const addProduct = async (product: Omit<Product, 'id' | 'gallery'>) => {
     const { data, error } = await supabase.from('products').insert([product]).select();
     if (error) {
       toast({ title: 'Error al agregar producto', description: error.message, variant: 'destructive'});
@@ -228,17 +230,17 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
   };
   
   const updateStoreProfile = async (profile: Partial<StoreProfile>) => {
-    const { mapImage, ...restOfProfile } = profile;
     const profileToUpdate = {
-        logo: restOfProfile.logo,
-        address: restOfProfile.address,
-        mapImage: mapImage,
-        hours_weekdays: restOfProfile.hours?.find(h => h.days.includes('Lunes'))?.time,
-        hours_saturdays: restOfProfile.hours?.find(h => h.days === 'Sábado')?.time,
-        socialLinks: restOfProfile.socialLinks?.map(l => ({name: l.name, url: l.url, handle: l.handle, icon: Object.keys(socialIcons).find(key => socialIcons[key as keyof typeof socialIcons] === l.icon)}))
+        id: 1, // Fixed ID for the single row in store_info
+        logo: profile.logo,
+        address: profile.address,
+        hours_weekdays: profile.hours?.find(h => h.days.includes('Lunes'))?.time,
+        hours_saturdays: profile.hours?.find(h => h.days === 'Sábado')?.time,
+        socialLinks: profile.socialLinks?.map(l => ({name: l.name, url: l.url, handle: l.handle, icon: Object.keys(socialIcons).find(key => socialIcons[key as keyof typeof socialIcons] === l.icon)}))
     };
 
-    const { data, error } = await supabase.from('store_info').update(profileToUpdate).eq('id', 1).select().single();
+    // Use upsert to either insert the row if it doesn't exist, or update it if it does.
+    const { data, error } = await supabase.from('store_info').upsert(profileToUpdate).select().single();
 
     if (error) {
       toast({ title: 'Error al actualizar el perfil', description: error.message, variant: 'destructive'});
@@ -258,7 +260,7 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
               ...link,
               icon: socialIcons[link.icon as keyof typeof socialIcons] || 'div',
             })),
-            mapImage: data.mapImage,
+            mapImage: '', // mapImage is not in the DB, so we set it to empty.
           };
         setStoreProfile(newProfileWithIcons);
     }
@@ -295,7 +297,7 @@ export const DataStoreProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <DataStoreContext.Provider value={value}>
-      {isHydrated ? children : <div className="flex h-screen w-full items-center justify-center"><p>Conectando con la base de datos...</p></div>}
+      {isHydrated || categories.length > 0 ? children : <div className="flex h-screen w-full items-center justify-center"><p>Conectando con la base de datos...</p></div>}
     </DataStoreContext.Provider>
   );
 };
@@ -307,5 +309,3 @@ export const useDataStore = () => {
   }
   return context;
 };
-
-    

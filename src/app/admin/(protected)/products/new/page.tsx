@@ -21,7 +21,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Upload } from 'lucide-react';
 import Image from 'next/image';
 import { useDataStore } from '@/hooks/use-data-store';
 import { Switch } from '@/components/ui/switch';
